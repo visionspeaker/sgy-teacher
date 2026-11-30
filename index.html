@@ -3046,7 +3046,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   {h:"지난 출석부 기록 고정", bd:"개선",cls:"bdI", v:"V44", d:"2026/10/12",
    secs:[["[개선]","- 지난 주일 출석부는 그날 저장한 명단 그대로 보여요<br>- 이후 등반·반 이동이 있어도 지난 기록은 바뀌지 않습니다"]]},
   {h:"2027 사역 신청 결과", bd:"신규",cls:"bdN", v:"V43", d:"2026/10/08",
-   secs:[["[신규]","- 학생앱에서 신청한 2027 사역 신청 결과를 앱 안에서 지원자별·사역별로 볼 수 있어요<br>- 신청 기간(~11/29)에는 홈 상단에 표시되고, 끝나면 아카이브로 이동합니다"]]},
+   secs:[["[신규]","- 학생앱에서 신청한 2027 사역 신청 결과를 앱 안에서 지원자별·사역별로 볼 수 있어요<br>- 신청 기간(~11/29)이 끝난 뒤에도 논의할 수 있게 12월 말까지 홈 상단에서 결과를 볼 수 있고, 그 뒤 아카이브로 이동합니다"]]},
   {h:"홈 메뉴 디자인 개편", bd:"개선",cls:"bdI", v:"V42", d:"2026/10/06",
    secs:[["[개선]","- 홈 메뉴를 큰 아이콘 + 제목 형태로 정리(설명문 제거)해 더 보기 쉽게 바꿨어요"]]},
   {h:"홈 3단 · 예배출석부 추가", bd:"신규",cls:"bdN", v:"V41", d:"2026/10/06",
@@ -3422,8 +3422,8 @@ nav{grid-template-columns:repeat(4,1fr)!important}
  function split(s){ return String(s||"").split(",").map(function(x){return x.trim();}).filter(Boolean); }
  function fmtWhen(s){ var m=String(s||"").match(/(\d{1,2})\.\s*(\d{1,2})\s*(오전|오후)?\s*(\d{1,2}):(\d{2})/); if(!m) return String(s||"").trim(); return m[1]+"/"+m[2]+(m[3]?" "+m[3]:"")+" "+m[4]+":"+m[5]; }
 
- /* 10/10부터 ~ 11/29 23:59 홈 상단 노출(신청은 10/11부터)(아카이브 카드는 숨김), 그 밖엔 아카이브 */
- function live(){ var n=new Date(); return n<new Date(2026,10,30,0,0,0); }
+ /* 10/10부터 홈 상단 노출(신청은 10/11~11/29). 11/30 사용자 지시: 신청 마감 뒤에도 교사 논의용으로 12/31 23:59까지 홈 상단 유지(아카이브 카드는 숨김), 그 뒤 아카이브 */
+ function live(){ var n=new Date(); return n<new Date(2027,0,1,0,0,0); }
  function ensureHome(){
    var ex=document.getElementById("sgyMinHome");
    if(!live()){ if(ex) ex.remove(); return; }
@@ -3432,7 +3432,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
    var a=document.createElement("a"); a.id="sgyMinHome"; a.className="campBtn"; a.href="#";
    a.style.cssText="background:#fff1e6;border-color:#f7d3b5";
    a.innerHTML='<div class="ci" style="background:#fde2cc;color:#c2410c"><i class="ti ti-heart-handshake"></i></div>'+
-     '<div class="ct"><div class="t1" style="color:#c2410c">2027 사역 신청 결과 <span class="sgyBadge">'+(new Date()<new Date(2026,9,11,0,0,0)?'10/11 오픈':'신청중')+'</span></div>'+
+     '<div class="ct"><div class="t1" style="color:#c2410c">2027 사역 신청 결과 <span class="sgyBadge"'+(new Date()>=new Date(2026,10,30,0,0,0)?' style="background:#9a8f86;color:#fff"':'')+'>'+(new Date()<new Date(2026,9,11,0,0,0)?'10/11 오픈':new Date()<new Date(2026,10,30,0,0,0)?'신청중':'신청 종료')+'</span></div>'+
      '<div class="t2" style="color:#b5896b">신청 명단 확인 · 10/11~11/29</div></div><i class="ti ti-chevron-right" style="color:#c2410c"></i>';
    if(grid) panel.insertBefore(a, grid); else panel.appendChild(a);
  }
