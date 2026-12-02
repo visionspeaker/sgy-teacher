@@ -4737,6 +4737,14 @@ nav{grid-template-columns:repeat(4,1fr)!important}
 #rule66 a.hkPdf .ds{font-size:11.5px;color:var(--tx3);margin-top:2px}
 #rule66 a.hkPdf .ar{margin-left:auto;font-size:18px;color:var(--tx3);flex:none}
 #rule66 .hkHint{font-size:12px;color:var(--tx3);margin:14px 4px 0;line-height:1.55}
+#rulePdf66{display:none;position:fixed;inset:0;z-index:40;background:#2b2018;flex-direction:column}
+#rulePdf66.on{display:flex}
+#rulePdf66 .hkPdfBar{flex:none;display:flex;align-items:center;gap:7px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));background:#8f2d3a;color:#fff}
+#rulePdf66 .hkPdfBack,#rulePdf66 .hkPdfAct{flex:none;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:8px 11px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px;text-decoration:none;line-height:1.2}
+#rulePdf66 .hkPdfTit{flex:1;min-width:0;font-size:13.5px;font-weight:800;line-height:1.35;word-break:keep-all;overflow:hidden}
+#rulePdf66 .hkPdfPages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#4a3a30;padding:8px 8px calc(16px + env(safe-area-inset-bottom))}
+#rulePdf66 .hkPdfPages img{width:100%;height:auto;display:block;margin:0 auto 8px;background:#fff;border-radius:2px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#rulePdf66 .hkPdfPages.zoom img{width:180%}
 #sgyRuleHome{background:linear-gradient(120deg,#8f2d3a,#c4514a)!important;border-color:#8f2d3a!important;box-shadow:0 8px 22px rgba(143,45,58,.24)}
 #sgyRuleHome .ci{background:rgba(255,255,255,.2)!important;color:#fff!important}
 #sgyRuleHome .t1{color:#fff!important}
@@ -5205,9 +5213,15 @@ nav{grid-template-columns:repeat(4,1fr)!important}
         '<div class="hkChapBody">'+g.items.map(function(a){ return itemHTML(a); }).join("")+"</div></details>";
     }).join("");
   }
+  function pdfPages(p){
+    if(p.pages&&p.pages.length) return p.pages;
+    var base=String(p.href||"").replace(/\.pdf$/i,""), n=p.pageCount||4, out=[], i;
+    for(i=1;i<=n;i++) out.push(base+"-"+i+".png");
+    return out;
+  }
   function pdfHTML(){
-    return (HOECHIK.pdfs||[]).map(function(p){
-      return '<a class="hkPdf" href="'+esc(p.href)+'" target="_blank" rel="noopener">'+
+    return (HOECHIK.pdfs||[]).map(function(p,i){
+      return '<a class="hkPdf" href="'+esc(p.href)+'" data-pdf="'+i+'" target="_blank" rel="noopener">'+
         '<div class="ci"><i class="ti ti-file-type-pdf"></i></div>'+
         '<div style="flex:1;min-width:0"><div class="nm">'+esc(p.title)+'</div><div class="ds">'+esc(p.ds)+"</div></div>"+
         '<i class="ti ti-external-link ar"></i></a>';
@@ -5247,25 +5261,79 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   window.__renderRule=render;
 
   var wantHash=false;
-  function openR(){
+  var pdfWrap=document.createElement("div");
+  pdfWrap.id="rulePdf66";
+  pdfWrap.innerHTML='<div class="hkPdfBar"><button type="button" class="hkPdfBack" data-a="pdf-close"><i class="ti ti-arrow-left"></i>뒤로</button>'+
+    '<div class="hkPdfTit" id="hkPdfTit"></div>'+
+    '<button type="button" class="hkPdfAct" data-a="pdf-zoom" id="hkPdfZoom">확대</button>'+
+    '<a class="hkPdfAct" id="hkPdfOpen" href="#" target="_blank" rel="noopener">원본</a></div>'+
+    '<div class="hkPdfPages" id="hkPdfPages"></div>';
+  var pdfOpen=false, pdfIdx=-1, pdfZoom=false;
+
+  function showRule(){
     if(!wrap.parentNode) return;
     render();
     wrap.classList.add("on");
     wrap.scrollTop=0;
     document.body.style.overflow="hidden";
-    if(location.hash!=="#rule"){
+  }
+  function openR(){
+    showRule();
+    if(!/^#rule/.test(location.hash||"")){
       try{ history.pushState(null,"","#rule"); }catch(e){}
     }
   }
   function closeR(){
+    if(pdfOpen) closePdf(true);
     wrap.classList.remove("on");
     document.body.style.overflow="";
-    if(location.hash==="#rule"){
+    if(/^#rule/.test(location.hash||"")){
       try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
     }
   }
+  function renderPdf(i){
+    var p=(HOECHIK.pdfs||[])[i]; if(!p) return;
+    pdfIdx=i;
+    var tit=document.getElementById("hkPdfTit"); if(tit) tit.textContent=p.title||"전문 보기";
+    var a=document.getElementById("hkPdfOpen"); if(a) a.href=p.href||"#";
+    var box=document.getElementById("hkPdfPages");
+    if(box){
+      box.innerHTML=pdfPages(p).map(function(src,j){
+        return '<img src="'+esc(src)+'" alt="'+esc((p.title||"전문")+" " +(j+1)+"쪽")+'">';
+      }).join("");
+      box.classList.toggle("zoom", pdfZoom);
+      box.scrollTop=0; box.scrollLeft=0;
+    }
+    var zb=document.getElementById("hkPdfZoom"); if(zb) zb.textContent=pdfZoom?"맞춤":"확대";
+  }
+  function openPdf(i, viaHash){
+    if(!canOpen()){ wantHash=true; return; }
+    showRule();
+    renderPdf(i);
+    pdfWrap.classList.add("on");
+    pdfOpen=true;
+    var h="#rule-pdf-"+i;
+    if(!viaHash && location.hash!==h){
+      try{ history.pushState({hkPdf:i},"",h); }catch(e){}
+    }
+  }
+  function closePdf(viaHash){
+    pdfWrap.classList.remove("on");
+    pdfOpen=false;
+    if(!viaHash && /^#rule-pdf-/.test(location.hash||"")){
+      try{ history.back(); return; }catch(e){}
+    }
+  }
   function fromHash(){
-    if(location.hash==="#rule"){
+    var h=location.hash||"";
+    var m=h.match(/^#rule-pdf-(\d+)/);
+    if(m){
+      if(canOpen()&&wrap.parentNode) openPdf(+m[1], true);
+      else wantHash=true;
+      return;
+    }
+    if(pdfOpen) closePdf(true);
+    if(h==="#rule"){
       if(canOpen()&&wrap.parentNode) openR();
       else wantHash=true;
     } else if(wrap.classList.contains("on")){
@@ -5308,7 +5376,20 @@ nav{grid-template-columns:repeat(4,1fr)!important}
     var b=e.target.closest && e.target.closest("[data-a]");
     if(b && b.getAttribute("data-a")==="close"){ e.preventDefault(); closeR(); }
   });
+  pdfWrap.addEventListener("click",function(e){
+    var b=e.target.closest && e.target.closest("[data-a]"); if(!b) return;
+    var a=b.getAttribute("data-a");
+    if(a==="pdf-close"){ e.preventDefault(); closePdf(); }
+    if(a==="pdf-zoom"){ e.preventDefault(); pdfZoom=!pdfZoom; var box=document.getElementById("hkPdfPages"); if(box) box.classList.toggle("zoom", pdfZoom); var zb=document.getElementById("hkPdfZoom"); if(zb) zb.textContent=pdfZoom?"맞춤":"확대"; }
+  });
   document.addEventListener("click",function(e){
+    var pdfA=e.target.closest && e.target.closest("a.hkPdf");
+    if(pdfA && (pdfA.closest("#hkPdfs")||pdfA.closest("#rule66"))){
+      e.preventDefault(); e.stopPropagation();
+      var i=parseInt(pdfA.getAttribute("data-pdf"),10); if(isNaN(i)) i=0;
+      openPdf(i);
+      return;
+    }
     var t=e.target.closest && e.target.closest("#sgyRuleHome, #sgyRuleAr");
     if(t){
       e.preventDefault();
@@ -5336,6 +5417,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   }
   ready(function(){
     document.body.appendChild(wrap);
+    document.body.appendChild(pdfWrap);
     ensureHome(); ensureArchive();
     fromHash();
     setInterval(tick, 1500);
