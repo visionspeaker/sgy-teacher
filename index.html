@@ -4737,7 +4737,11 @@ nav{grid-template-columns:repeat(4,1fr)!important}
 #rule66 a.hkPdf .ds{font-size:11.5px;color:var(--tx3);margin-top:2px}
 #rule66 a.hkPdf .ar{margin-left:auto;font-size:18px;color:var(--tx3);flex:none}
 #rule66 .hkHint{font-size:12px;color:var(--tx3);margin:14px 4px 0;line-height:1.55}
-#sgyRuleHome .sgyRuleBadge{flex:none;background:#b42318;color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 11px;margin-left:8px}
+#sgyRuleHome{background:linear-gradient(120deg,#8f2d3a,#c4514a)!important;border-color:#8f2d3a!important;box-shadow:0 8px 22px rgba(143,45,58,.24)}
+#sgyRuleHome .ci{background:rgba(255,255,255,.2)!important;color:#fff!important}
+#sgyRuleHome .t1{color:#fff!important}
+#sgyRuleHome .t2{color:rgba(255,255,255,.92)!important}
+#sgyRuleHome .sgyRuleBadge{flex:none;background:rgba(255,255,255,.2);color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 11px;margin-left:8px}
 </style>
 
 <script>
@@ -5277,10 +5281,10 @@ nav{grid-template-columns:repeat(4,1fr)!important}
     if(ex){ updateDday(); return; }
     var a=document.createElement("a");
     a.id="sgyRuleHome"; a.className="campBtn"; a.href="#rule";
-    a.style.cssText="background:#fbf5f4;border-color:#efd3d0";
-    a.innerHTML='<div class="ci" style="background:#f4d9d6;color:#b42318"><i class="ti ti-book-2"></i></div>'+
-      '<div class="ct"><div class="t1" style="color:#8f2d3a">중고등부 회칙 개정안</div>'+
-      '<div class="t2" style="color:#a36a66" id="homeRuleDs">12월 13일 임시총회 의결 예정</div></div>'+
+    a.style.cssText="background:linear-gradient(120deg,#8f2d3a,#c4514a);border-color:#8f2d3a;box-shadow:0 8px 22px rgba(143,45,58,.24)";
+    a.innerHTML='<div class="ci" style="background:rgba(255,255,255,.2);color:#fff"><i class="ti ti-book-2"></i></div>'+
+      '<div class="ct"><div class="t1" style="color:#fff">중고등부 회칙 개정안</div>'+
+      '<div class="t2" style="color:rgba(255,255,255,.92)" id="homeRuleDs">12월 13일 임시총회 의결 예정</div></div>'+
       '<span id="homeRuleBadge" class="sgyRuleBadge"></span>';
     panel.insertBefore(a, panel.firstChild);
     updateDday();
