@@ -378,7 +378,7 @@
       onerror="this.style.display='none';document.getElementById('logoFb').style.display='flex'">
     <div class="logoFb" id="logoFb"><i class="ti ti-school"></i></div>
     <div><h1>송탄영광교회 중고등부 교사</h1><p>교사 전용 앱 · TEACHERS</p></div>
-    <span class="badge">V49</span>
+    <span class="badge">V50</span>
   </header>
 
   <main id="main">
@@ -3033,6 +3033,8 @@ nav{grid-template-columns:repeat(4,1fr)!important}
 /* enh_v37: 교사앱 릴리스노트 — 주황 배너 탭(V37) */
 (function(){
  var CARDS=[
+  {h:"중고등부 회칙 개정안", bd:"신규",cls:"bdN", v:"V50", d:"2026/12/02",
+   secs:[["[신규]","- 홈에서 중고등부 회칙 개정안을 볼 수 있습니다<br>- 12월 13일 임시총회에서 의결할 개정안의 바뀐 조항을 앱 안에서 비교해 볼 수 있습니다<br>- 회칙 전문과 대비표 PDF를 받을 수 있습니다"]]},
   {h:"당겨서 새로고침", bd:"신규",cls:"bdN", v:"V49", d:"2026/11/23",
    secs:[["[신규]","- 화면 맨 위에서 아래로 당겼다 놓으면 앱이 최신 화면으로 새로고침돼요"],["[개선]","- 새 업데이트가 올라오면 앱을 다시 열 때 자동으로 최신 화면이 떠요<br>- 날짜가 바뀐 뒤 처음 앱을 열면 자동으로 새로고침돼요(로그인·저장된 내용은 그대로)"]]},
   {h:"2026 다니엘기도회 참여 현황", bd:"신규",cls:"bdN", v:"V48", d:"2026/10/21",
@@ -4684,6 +4686,656 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   function end(){ if(!on) return; on=false; if(pull>=TH){ ind.classList.add('go'); hard(); } else release(); pull=0; }
   document.addEventListener('touchend',end,{passive:true});
   document.addEventListener('touchcancel',function(){ on=false; pull=0; release(); },{passive:true});
+})();
+</script>
+
+
+<style>
+/* enh_v66: 중고등부 회칙 개정안 — 홈 상단 1단 카드 + 앱 안 화면. 서버 변경 없음. */
+#rule66{display:none;position:fixed;inset:0;z-index:18;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#rule66.on{display:block}
+#rule66 .hkIn{max-width:520px;margin:0 auto;padding:6px 16px calc(80px + env(safe-area-inset-bottom))}
+#rule66 .hkBack{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--tx2);margin:14px 2px 0;cursor:pointer}
+#rule66 .hkBack:active{opacity:.6}
+#rule66 .hkHero{background:linear-gradient(120deg,#8f2d3a,#c4514a);border-radius:16px;padding:16px 17px;margin-top:8px;color:#fff;position:relative;overflow:hidden;box-shadow:0 8px 22px rgba(143,45,58,.24)}
+#rule66 .hkK{font-size:10.5px;font-weight:700;letter-spacing:1.1px;opacity:.85}
+#rule66 .hkT{font-size:18px;font-weight:800;margin-top:6px;line-height:1.4;word-break:keep-all;overflow-wrap:break-word}
+#rule66 .hkS{font-size:12.5px;opacity:.92;margin-top:6px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+#rule66 .hkD{display:inline-block;margin-top:12px;background:rgba(255,255,255,.2);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:800}
+#rule66 .hkSum{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 15px 12px;margin-top:12px}
+#rule66 .hkSumT{font-size:13.5px;font-weight:800;color:var(--tx)}
+#rule66 .hkSumL{margin:8px 0 0 18px;padding:0}
+#rule66 .hkSumL li{font-size:13.5px;line-height:1.65;color:var(--tx);margin:7px 0;word-break:keep-all;overflow-wrap:break-word}
+#rule66 .hkSec{font-size:13px;font-weight:700;color:var(--tx3);letter-spacing:.4px;margin:22px 4px 8px}
+#rule66 details.hkItem{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-top:8px;overflow:hidden}
+#rule66 details.hkItem>summary{list-style:none;cursor:pointer;padding:13px 15px;display:flex;align-items:flex-start;gap:10px;-webkit-tap-highlight-color:transparent}
+#rule66 details.hkItem>summary::-webkit-details-marker{display:none}
+#rule66 details.hkItem>summary .hkArt{flex:1;min-width:0;font-size:14px;font-weight:800;color:var(--tx);line-height:1.4}
+#rule66 details.hkItem>summary .hkTit{font-size:12px;color:var(--tx2);font-weight:600;margin-top:3px}
+#rule66 details.hkItem>summary .hkChev{flex:none;margin-left:auto;color:var(--tx3);font-size:18px;transition:transform .18s;align-self:center}
+#rule66 details.hkItem[open]>summary .hkChev{transform:rotate(180deg)}
+#rule66 details.hkItem>summary:active{opacity:.7}
+#rule66 .hkBox{padding:0 15px 14px;border-top:1px solid var(--line)}
+#rule66 .hkLab{font-size:11px;font-weight:800;color:var(--tx3);letter-spacing:.3px;margin:12px 0 6px}
+#rule66 .hkTxt{font-size:13.5px;line-height:1.75;color:var(--tx);white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word}
+#rule66 .hkCh{color:#c62828;font-weight:800}
+#rule66 .hkNew{color:var(--tx2)}
+#rule66 .hkWhy{margin-top:12px;background:#fff8f6;border:1px solid #f0d7d2;border-radius:12px;padding:11px 13px}
+#rule66 .hkWhy .k{font-size:11px;font-weight:800;color:#b42318;margin-bottom:4px}
+#rule66 .hkWhy .t{font-size:13px;line-height:1.65;color:var(--tx);word-break:keep-all;overflow-wrap:break-word}
+#rule66 details.hkChap{background:transparent;border:0;margin-top:10px}
+#rule66 details.hkChap>summary{list-style:none;cursor:pointer;padding:11px 12px;display:flex;align-items:center;gap:8px;background:#efe8e8;border:1px solid #eadfdf;border-radius:12px;font-size:13.5px;font-weight:800;color:var(--tx);-webkit-tap-highlight-color:transparent}
+#rule66 details.hkChap>summary::-webkit-details-marker{display:none}
+#rule66 details.hkChap>summary .hkChev{margin-left:auto;color:var(--tx3);font-size:18px;transition:transform .18s}
+#rule66 details.hkChap[open]>summary .hkChev{transform:rotate(180deg)}
+#rule66 details.hkChap .hkChapBody{padding:0}
+#rule66 details.hkChap .hkItem{margin-left:0}
+#rule66 details.hkSub{margin-top:8px;border-radius:12px;background:#faf9fc}
+#rule66 a.hkPdf{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px;text-decoration:none;color:inherit}
+#rule66 a.hkPdf .ci{width:40px;height:40px;border-radius:11px;background:#f4d9d6;color:#b42318;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+#rule66 a.hkPdf .nm{font-size:14.5px;font-weight:600;color:var(--tx)}
+#rule66 a.hkPdf .ds{font-size:11.5px;color:var(--tx3);margin-top:2px}
+#rule66 a.hkPdf .ar{margin-left:auto;font-size:18px;color:var(--tx3);flex:none}
+#rule66 .hkHint{font-size:12px;color:var(--tx3);margin:14px 4px 0;line-height:1.55}
+#sgyRuleHome .sgyRuleBadge{flex:none;background:#b42318;color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 11px;margin-left:8px}
+</style>
+
+<script>
+/* enh_v66: 중고등부 회칙 개정안
+   조문·요약·「왜 바뀌나요?」는 아래 HOECHIK 한곳에만 있다.
+   「왜 바뀌나요?」는 2026-12-02 전도사님 확정. 7개 조항에만 있고, why가 비어 있으면 화면에 표시하지 않는다.
+   자동 종료 날짜는 없다. 나중에 아카이브로 옮길 때는 SHOW_HOME을 false로 바꾼다.
+   딥링크 #rule. 로그인 뒤에 열리고, 새로고침해도 해시가 있으면 그 화면을 유지한다.
+   로그인·비밀번호 로직은 건드리지 않는다. 서버 변경 없음. */
+(function(){
+  var SHOW_HOME = true; /* 나중에 아카이브로 옮길 때 false */
+  var HOECHIK = {
+  "meet": "2026-12-13",
+  "start": "2026-12-27",
+  "status": "12월 13일 임시총회에서 의결 예정인 개정안",
+  "summary": [
+    "임원은 매년 12월 마지막 주 정기총회에서 직책별로 뽑아요. 회원 2명 이상의 추천을 받고, 투표수의 과반수를 얻으면 선출돼요.",
+    "세례(입교)를 받지 않았어도, 1년 이상 주일예배에 성실히 출석하고 예수님을 구주로 믿는 신앙고백을 하면 담당 교역자 확인을 거쳐 임원 후보가 될 수 있어요.",
+    "임원의 임기는 선출(또는 임명)된 다음 해 1월 1일부터 12월 31일까지예요.",
+    "정당한 이유 없이 6개월 동안 계속 나오지 않으면, 회의 출석 인원을 셀 때 재적에서 빠져요. 다시 나오면 재적에 다시 들어가요.",
+    "이 개정안은 2026년 12월 13일 임시총회에서 의결하고, 당회 승인을 거쳐 12월 27일부터 시행할 예정이에요."
+  ],
+  "featured": [
+    "제4조",
+    "제5조",
+    "제5조의2",
+    "제7조",
+    "제12조",
+    "제13조"
+  ],
+  "articles": [
+    {
+      "id": "표제",
+      "chapter": "표제",
+      "article": "표제",
+      "title": "개정본 표기",
+      "current": "1차 개정본 2015. 12. 27.",
+      "revised": "[[2차]] 개정본 [[2026]]. 12. [[13]].",
+      "why": ""
+    },
+    {
+      "id": "제1조",
+      "chapter": "제1장 총칙",
+      "article": "제1조",
+      "title": "명칭",
+      "current": "본회의 명칭은 “대한 예수교 장로회 송탄영광교회 중고등부” 이하 “본회”라 칭한다.",
+      "revised": "본회의 명칭은 “[[대한예수교장로회(합동)]] 송탄영광교회 중고등부”[[(]]이하 “본회”라 [[한다)라 ]]칭한다.",
+      "why": ""
+    },
+    {
+      "id": "제2조",
+      "chapter": "제1장 총칙",
+      "article": "제2조",
+      "title": "위치",
+      "current": "본회의 위치는 “평택시 지산로 245-20” (평택시 지산동 355번지) 송탄영광교회내에 둔다.",
+      "revised": "본회의 위치는 “평택시 지산로 245-20”(평택시 지산동 355번지) [[송탄영광교회]] [[내에]] 둔다.",
+      "why": ""
+    },
+    {
+      "id": "제3조",
+      "chapter": "제1장 총칙",
+      "article": "제3조",
+      "title": "목적",
+      "current": "본회의 목적은 정통 신앙을 고수하고 당회 방침에 따르며 회원 상호간의 유대를 강화하여 학생 자치 능력을 배양함에 있다.",
+      "revised": "[[본회는 성경과 본 교단 헌법의]] [[신조 및 웨스트민스터 신앙고백에 따른]] 정통 신앙을 고수하고 [[당회의 지도와]] 방침에 따르며[[,]] 회원 [[상호]] [[간의]] 유대를 강화하여 학생 자치 [[능력의]] [[배양과]] [[신앙 성장을 목적으로 한다]].",
+      "why": "본회의 목적을 성경과 교단 신앙고백, 학생 자치와 신앙 성장까지로 더 분명히 적었어요."
+    },
+    {
+      "id": "제3조의2",
+      "chapter": "제1장 총칙",
+      "article": "제3조의2",
+      "title": "용어의 정의",
+      "current": "\u003c신설>",
+      "revised": "[[이 회칙에서 쓰는 용어의 뜻은 다음과 같다.]]\n[[1. “담당 교역자”란 당회가 중고등부 담당으로 정한 교역자를 말한다.]]\n[[2. “부장 교사”란 당회가 임명한 중고등부 부장을 말한다.]]\n[[3. “교사”란 중고등부에 소속되어 섬기는 교사를 말하며, 그중 회계를 맡은 교사를 “회계 교사”라 한다.]]\n[[4. “총회”란 본회의 정기총회와 임시총회를 말하며, 교단 총회를 뜻하지 않는다.]]\n[[5. “재적 회원”이란 회원 명부에 등재된 회원을 말한다. 다만 제5조의2 제2항에 따라 재적에서 제외된 회원은 포함하지 않는다.]]\n[[6. “당회”란 담임목사와 시무장로로 구성된 교회의 최고 의결 기구를 말한다. 단, 본 회의 운영에 관한 사안은 담임목사와 교육위원장의 합의로 약식 결의하여 갈음할 수 있다.]]",
+      "why": ""
+    },
+    {
+      "id": "제4조",
+      "chapter": "제2장 회원",
+      "article": "제4조",
+      "title": "회원 자격",
+      "current": "본회의 회원은 중․고등학생으로 하며, 중․고등학생이 아니더라도 만 12~18세에 해당되면 입회할 자격이 있다.",
+      "revised": "본회의 회원은 [[본 교회에 출석하는 ]]중[[·]]고등학생으로 [[한다. 다만]] 중[[·고등학교에 재학하지]] [[아니하더라도]] [[중학교]] [[1학년부터 고등학교 3학년까지에]] [[해당하는 나이의 청소년은]] 입회할 자격이 있다.",
+      "why": ""
+    },
+    {
+      "id": "제5조",
+      "chapter": "제2장 회원",
+      "article": "제5조",
+      "title": "입회",
+      "current": "본회의 회원이 되기를 원하는 자는 소정의 양식에 의하여 입회 원서를 제출하면 회원의 자격이 된다.",
+      "revised": "본회의 회원이 되기를 원하는 자는 [[담당 교역자가 정하는 ]]소정의 [[과정을]] [[이수하고]] 입회 원서를 제출하면 회원의 [[자격을]] [[얻는다]].[[ 입회 원서에는 개인정보 수집·이용 동의를 포함한다.]]",
+      "why": ""
+    },
+    {
+      "id": "제5조의2",
+      "chapter": "제2장 회원",
+      "article": "제5조의2",
+      "title": "회원 자격의 상실 등",
+      "current": "\u003c신설>",
+      "revised": "[[1. 회원이 다음 각 호의 어느 하나에 해당하면 회원 자격을 상실하고 회원 명부에서 제외한다.]]\n[[가. 고등학교 3학년 과정을 마치고 상급 부서(청년부)로 진급한 때]]\n[[나. 본인 또는 보호자가 탈퇴를 신청한 때]]\n[[다. 다른 교회로 옮긴 때]]\n[[2. 정당한 사유 없이 계속하여 6개월 이상 출석하지 아니한 회원은 회의 성수 계산을 위한 재적에서 제외한다. 다시 출석하면 재적에 포함한다.]]",
+      "why": ""
+    },
+    {
+      "id": "제7조",
+      "chapter": "제2장 회원",
+      "article": "제7조",
+      "title": "회원의 권리",
+      "current": "본회의 회원은 발언권, 결의권, 선거권, 피선거권을 가진다.",
+      "revised": "본회의 회원은 발언권, 결의권, 선거권, 피선거권을 가진다.[[ 다만 임원 피선거권은 제13조 제4항에 따른다.]]",
+      "why": ""
+    },
+    {
+      "id": "제8조",
+      "chapter": "제3장 임원의 임무와 기능",
+      "article": "제8조",
+      "title": "임원회 구성",
+      "current": "본회는 다음과 같은 임원을 둔다. 회장 1인, 부회장 1인, 총무 1인, 서기 1인으로 구성한다.",
+      "revised": "본회는 회장 1인, 부회장 1인, 총무 1인, 서기 1인으로 [[구성된 임원회를 둔다]].",
+      "why": ""
+    },
+    {
+      "id": "제9조 제1항",
+      "chapter": "제3장 임원의 임무와 기능",
+      "article": "제9조 제1항",
+      "title": "회장의 임무",
+      "current": "1. 회 장: 학생회장은 본회를 대표하고 회무를 총괄한다.",
+      "revised": "1. [[회장]]: 본회를 대표하고 회무를 총괄한다.",
+      "why": ""
+    },
+    {
+      "id": "제9조 제2항",
+      "chapter": "제3장 임원의 임무와 기능",
+      "article": "제9조 제2항",
+      "title": "부회장의 임무",
+      "current": "2. 부 회 장: 학생부회장은 회장을 보좌하며 회장 유고시 그 직무를 대행한다.",
+      "revised": "2. [[부회장]]: 회장을 [[보좌하고,]] 회장 [[유고]] [[시 보선이 이루어질 때까지]] 그 직무를 [[대행하며, 회계 교사를 보조한다]].",
+      "why": ""
+    },
+    {
+      "id": "제9조 제3항",
+      "chapter": "제3장 임원의 임무와 기능",
+      "article": "제9조 제3항",
+      "title": "총무의 임무",
+      "current": "3. 총 무: 예배의 준비 및 집행과 본회의 내부에 관한 사항에 대하여 회장을 보좌한다.",
+      "revised": "3. [[총무]]: 예배의 준비 및 집행과 본회의 내부에 관한 사항에 대하여 회장을 보좌한다.",
+      "why": ""
+    },
+    {
+      "id": "제9조 제4항",
+      "chapter": "제3장 임원의 임무와 기능",
+      "article": "제9조 제4항",
+      "title": "서기의 임무",
+      "current": "4. 서 기: 본회의 기록 및 사무 일체를 담당한다.",
+      "revised": "4. [[서기]]:[[ 회의록 작성·보관 등]] 본회의 기록 및 사무 일체를 담당한다.",
+      "why": ""
+    },
+    {
+      "id": "제10조 제1항",
+      "chapter": "제3장 임원의 임무와 기능",
+      "article": "제10조 제1항",
+      "title": "임원회의 의결",
+      "current": "1. 총회에서 의결된 사업의 진행 및 총회의 의결을 요하지 않은 제반 사항을 의결 한다.",
+      "revised": "1.[[ 임원회는]] 총회에서 의결된 [[사업을]] [[진행하고,]] 총회의 의결을 요하지 [[않는]] 제반 사항을 [[의결한다]].",
+      "why": ""
+    },
+    {
+      "id": "제10조 제2항",
+      "chapter": "제3장 임원의 임무와 기능",
+      "article": "제10조 제2항",
+      "title": "사업 계획과 예산",
+      "current": "2. 총회 후 1개월 내 예산안과 사업 계획을 확정 발표한다.",
+      "revised": "2. [[임원회는 정기총회]] 후 1개월 [[이내에]] [[담당 교역자, 부장 교사, 회계 교사와 협의하여]] 사업 [[계획과 예산안을]] [[수립하고, 교회에서 승인된 예산 범위 안에서 이를]] 발표[[·시행한다]].",
+      "why": ""
+    },
+    {
+      "id": "제10조 제3항",
+      "chapter": "제3장 임원의 임무와 기능",
+      "article": "제10조 제3항",
+      "title": "회장의 처리 권한",
+      "current": "3. 회장은 본 회칙에 미비한 사항이라도 본회를 유익하게 유지하기 위하여 적당하고 필요하다고 인정되는 일은 담당 교역자와 부장 교사의 승인을 얻은 후 회장의 권한으로 처리 할 수 있다.",
+      "revised": "3. 회장은 본 회칙에 미비한 사항이라도 본회를 유익하게 유지하기 위하여 적당하고 필요하다고 인정되는 일은 [[당회 방침의 범위 안에서 ]]담당 교역자와 부장 교사의 승인을 얻은 후 회장의 권한으로 [[처리할]] 수 있다.",
+      "why": ""
+    },
+    {
+      "id": "제10조 제4항",
+      "chapter": "제3장 임원의 임무와 기능",
+      "article": "제10조 제4항",
+      "title": "임원의 사임",
+      "current": "4. 임원은 모든 집회에 필히 참여할 의무가 있으며 정당한 이유 없이 사면 할 수 없다.",
+      "revised": "4. 임원은 모든 집회에 필히 참여할 의무가 있으며 정당한 이유 없이 [[사임할]] 수 없다.[[ 부득이한 사유로 사임하려는 임원은 담당 교역자와 부장 교사의 승인을 받아야 한다.]]",
+      "why": ""
+    },
+    {
+      "id": "제11조 제3항",
+      "chapter": "제4장 회의",
+      "article": "제11조 제3항",
+      "title": "임원회",
+      "current": "3. 임 원 회",
+      "revised": "3. [[임원회]]",
+      "why": ""
+    },
+    {
+      "id": "제12조 제1항",
+      "chapter": "제4장 회의",
+      "article": "제12조 제1항",
+      "title": "정기총회",
+      "current": "1. 정기총회: 매년 12월 마지막 주간에 소집하여 임원 개선, 회칙상의 결산보고, 사업 보고를 접수한다.",
+      "revised": "1. 정기총회: 매년 12월 마지막 주간에 [[회장이 ]]소집하여 임원 [[선거]], 사업 보고[[, 결산 보고를]] [[받는다]].",
+      "why": ""
+    },
+    {
+      "id": "제12조 제2항",
+      "chapter": "제4장 회의",
+      "article": "제12조 제2항",
+      "title": "임시총회",
+      "current": "2. 임시총회: 필요에 의하여 임원회의 결정 또는 회원1/3이상의 발의에 의하여 회장이 소집한다.",
+      "revised": "2. 임시총회: 임원회의 결정 또는 [[재적 ]]회원[[ 3분의 ]]1 이상의 [[발의가]] [[있을 때]] 회장이 [[소집하며, 필요시 담당 교역자가 소집할 수 있다]].",
+      "why": "임시총회는 재적 회원 3분의 1 이상이 발의하거나, 필요할 때 담당 교역자도 소집할 수 있게 했어요."
+    },
+    {
+      "id": "제12조 제3항",
+      "chapter": "제4장 회의",
+      "article": "제12조 제3항",
+      "title": "임원회",
+      "current": "3. 임 원 회: 필요에 의하여 회장이 소집하여 월 1회 이상 임원회, 정기회의를 가진다.",
+      "revised": "3. [[임원회]]: 필요에 [[따라]] 회장이 [[소집하며,]] 월 1회 이상 정기회의를 가진다.",
+      "why": ""
+    },
+    {
+      "id": "제12조 주",
+      "chapter": "제4장 회의",
+      "article": "제12조 주",
+      "title": "공지·정족수·참석",
+      "current": "※ 모든 회의의 성수는 재적인원의 과반수 이상 참석으로 한다.\n임원회를 제외한 모든 회의는 지도교사 참석을 원칙으로 한다.",
+      "revised": "[[※ 총회는 소집 1주 전까지 일시, 장소, 안건을 회원에게 공지한다.]]\n※ 모든 회의는 재적[[ 회원]] [[과반수의]] [[출석으로]] [[개회하고, 이 회칙에 특별한 규정이 없으면 출석 회원 과반수의 찬성으로 의결한다]].\n[[※ ]]임원회를 제외한 모든 회의는 [[담당 교역자 또는 교사의]] 참석을 원칙으로 한다.",
+      "why": ""
+    },
+    {
+      "id": "제13조 제1항",
+      "chapter": "제5장 선거",
+      "article": "제13조 제1항",
+      "title": "임원 선거 방법",
+      "current": "1. 임원 선거 방법: 임원 선거는 매년 정기총회에서 2인 이상의 추천을 받은 자, 무기명 과반수 이상의 득표자로 한다. 단, 과반수가 아닌 때에는 재투표하며 재투표 시도 없을 경우에는 최고 득표자로 한다.",
+      "revised": "1. 임원 선거 방법: 임원 선거는 매년 정기총회에서 [[직책별로 실시한다. 후보자는 회원 ]]2인 이상의 추천을 받은 [[자로서]] [[제4항의]] [[자격을 갖춘 ]]자로 한다. [[무기명 투표로 투표수의]] [[과반수를 얻은 자를 선출한다. 다만 과반수 득표자가]] [[없을]] 때에는 재투표하며[[,]] [[재투표에서도]] [[과반수 득표자가]] 없을 [[때에는]] 최고 득표자로 [[하고, 최고 득표자가 동수일 때에는 연장자로 ]]한다.",
+      "why": "직책별로 투표하고, 과반수가 없거나 표가 같을 때 어떻게 할지 자세히 정했어요."
+    },
+    {
+      "id": "제13조 제2항",
+      "chapter": "제5장 선거",
+      "article": "제13조 제2항",
+      "title": "임원의 임기",
+      "current": "2. 임원의 임기: 1년이며 단, 결원 보충시는 전 임원의 잔여기간에 한한다.",
+      "revised": "2. 임원의 임기: [[선출(또는 임명)된 다음 해 1월 1일부터 12월 31일까지 1년으로]] [[한다.]] [[다만]] [[보선된]] 임원의 [[임기는 전임자의 잔여]] [[기간으로]] 한다.",
+      "why": ""
+    },
+    {
+      "id": "제13조 제3항",
+      "chapter": "제5장 선거",
+      "article": "제13조 제3항",
+      "title": "임원회 구성과 해임",
+      "current": "3. 임원회는 선출된 임원으로 구성되고 각 임원의 특별한 사유 없이 해임 할 수 없으며 유고시는 임원에서 공천하여 임시총회에서 보선한다.",
+      "revised": "3. 임원회는 선출[[(또는 임명)]]된 임원으로 [[구성한다.]] [[임원은]] 특별한 사유 없이 [[해임할]] 수 [[없다.]] [[다만]] [[임원이]] [[회칙을 위반하거나]] [[임무를 현저히 소홀히 하는 등 특별한 사유가 있을 때에는 본인에게 소명할 기회를 준 후 담당 교역자와 부장 교사의 협의를 거쳐 해임할 수 있으며, 그 결과를 당회에]] [[보고한다]].",
+      "why": ""
+    },
+    {
+      "id": "제13조 제4항",
+      "chapter": "제5장 선거",
+      "article": "제13조 제4항",
+      "title": "임원 자격",
+      "current": "4. 회장, 부회장, 총무, 서기는 본 교회에 출석한지 만 일 년 이상 된 세례(입교)교인으로 신앙생활상 타의 모범이 되는 자로 한다.",
+      "revised": "4. 회장, 부회장, 총무, 서기는 본 교회에 [[출석한]] [[지]] 만 [[1년]] 이상 된 [[세례교인]]([[입교인]])[[으로서]] [[신앙생활에]] 타의 모범이 되는 자로 한다.[[ 다만 세례 또는 입교를 받지 아니한 자(유아세례나 어린이세례를 받고 아직 입교하지 아니한 자를 포함한다)라도 만 1년 이상 주일예배에 성실히 출석하고 예수 그리스도를 구주로 믿는 신앙고백을 한 자는 담당 교역자의 확인을 거쳐 임원 후보자가 될 수 있다. 이 경우 선출(또는 임명)되면 재임 중 세례 또는 입교 교육에 우선 참여하도록 권면한다.]]",
+      "why": "세례를 받지 않았어도 1년 출석과 신앙고백이 있으면 임원 후보가 될 수 있게 했어요."
+    },
+    {
+      "id": "제13조 제5항",
+      "chapter": "제5장 선거",
+      "article": "제13조 제5항",
+      "title": "연임·임명",
+      "current": "\u003c신설>",
+      "revised": "[[5. 팬데믹 등으로 정상적인 총회 개최가 어려운 특수한 상황이거나 임원 후보자가 없는 경우에는 제4항의 자격을 갖춘 전년도 임원을 연임하게 하거나, 담당 교역자와 부장 교사의 협의를 거쳐 제4항의 자격을 갖춘 회원 중에서 임원을 임명할 수 있다. 이 경우 그 결과를 당회에 보고하고 다음 총회(임시총회 또는 정기총회)에 보고한다.]]",
+      "why": "총회를 열기 어렵거나 후보가 없을 때는 전년도 임원을 연임하게 하거나 임명할 수 있게 했어요."
+    },
+    {
+      "id": "제13조 제6항",
+      "chapter": "제5장 선거",
+      "article": "제13조 제6항",
+      "title": "보선",
+      "current": "\u003c신설>",
+      "revised": "[[6. 임원에게 유고(사임, 해임, 회원 자격 상실, 3개월 이상 직무를 수행할 수 없는 경우)가 생긴 때에는 임원회에서 공천하여 임시총회에서 보선한다. 다만 잔여 임기가 3개월 미만이면 보선하지 아니할 수 있다.]]",
+      "why": ""
+    },
+    {
+      "id": "제14조 제1항",
+      "chapter": "제6장 재정",
+      "article": "제14조 제1항",
+      "title": "재정과 회계",
+      "current": "본회 재정은 헌금과 교회 교육 보조금으로 한다.",
+      "revised": "[[1. 본회의]] 재정은 헌금과 교회 교육 보조금으로 [[하며, 회계 업무는 회계 교사가 담당한다]].",
+      "why": ""
+    },
+    {
+      "id": "제14조 제2항",
+      "chapter": "제6장 재정",
+      "article": "제14조 제2항",
+      "title": "교회 재정·감독",
+      "current": "\u003c신설>",
+      "revised": "[[2. 본회의 재정은 교회 재정에 속하며, 교회의 재정 규정에 따라 집행하고 당회의 감독과 감사를 받는다.]]",
+      "why": ""
+    },
+    {
+      "id": "제14조 제3항",
+      "chapter": "제6장 재정",
+      "article": "제14조 제3항",
+      "title": "결산 보고",
+      "current": "\u003c신설>",
+      "revised": "[[3. 회계 교사는 정기총회에 결산을 보고한다. 결산 보고는 위임받은 교사가 할 수 있다.]]",
+      "why": "결산 보고는 회계 교사나 위임받은 교사가 할 수 있게 했어요."
+    },
+    {
+      "id": "제15조 (제목)",
+      "chapter": "제7장 부칙",
+      "article": "제15조",
+      "title": "회칙의 승인과 개정",
+      "current": "회칙 개정",
+      "revised": "[[회칙의 승인과]] 개정",
+      "why": ""
+    },
+    {
+      "id": "제15조 제1항",
+      "chapter": "제7장 부칙",
+      "article": "제15조 제1항",
+      "title": "당회 승인",
+      "current": "1. 본 회칙은 당회의 승인을 받아야 한다.",
+      "revised": "1. 본 [[회칙과 그 개정은]] 당회[[(담임목사 및 교육위원장)]]의 승인을 받아야 한다.",
+      "why": ""
+    },
+    {
+      "id": "제15조 제2항",
+      "chapter": "제7장 부칙",
+      "article": "제15조 제2항",
+      "title": "발의와 의결",
+      "current": "2. 본 회칙의 개정 및 수정은 총회에서 출석 인원 2/3이상의 찬성을 얻어야 한다.",
+      "revised": "2. 회칙의 개정은 [[임원회의 결의, 재적 회원 3분의 1 이상의 발의 또는 담당 교역자(중고등부 사역 만 1년 이상)의 제안으로 발의하며, 정기총회 또는 임시총회에서]] 출석 [[회원]] [[3분의 ]]2 이상의 [[찬성으로]] [[의결한다]].",
+      "why": "누가 회칙 개정을 발의할 수 있는지와, 출석 회원 3분의 2 이상 찬성으로 의결한다는 점을 분명히 했어요."
+    },
+    {
+      "id": "제15조 제3항",
+      "chapter": "제7장 부칙",
+      "article": "제15조 제3항",
+      "title": "개정안 공지",
+      "current": "\u003c신설>",
+      "revised": "[[3. 개정안은 총회 1주 전까지 회원에게 공지한다.]]",
+      "why": ""
+    },
+    {
+      "id": "제16조",
+      "chapter": "제7장 부칙",
+      "article": "제16조",
+      "title": "시행",
+      "current": "시행\n본 회칙은 총회에서 승인을 득한 후 당회의 승인을 득한 날로부터 효력을 갖는다.",
+      "revised": "[[시행]] [[본]] [[회칙과 그 개정은]] [[총회의]] [[의결을]] [[거쳐]] 당회의 승인을 [[받은]] 날부터 효력을 갖는다.",
+      "why": ""
+    },
+    {
+      "id": "2차 개정일",
+      "chapter": "제7장 부칙",
+      "article": "2차 개정일",
+      "title": "2차 개정일",
+      "current": "\u003c신설>",
+      "revised": "[[2차 개정일: 본 회칙은 당회의 승인을 거쳐 2026년 12월 27일부터 시행한다.]]",
+      "why": ""
+    }
+  ],
+  "pdfs": [
+    {
+      "title": "회칙 개정안 전문",
+      "ds": "2차 개정본(안) · 임시총회 의결 예정",
+      "href": "hoechik/중고등부_회칙_2차개정안_261213_안.pdf"
+    },
+    {
+      "title": "신구 조문 대비표",
+      "ds": "바뀐 조항만 모아 본 자료(안)",
+      "href": "hoechik/중고등부_회칙_신구조문대비표_261213_안.pdf"
+    }
+  ],
+  "notes": [
+    "「왜 바뀌나요?」는 전도사님 확정(2026-12-02) 7개 조항에만 표시. 빈 문자열이면 표시하지 않음."
+  ]
+};
+  window.__HOECHIK = HOECHIK;
+
+  function me(){ try{ var a=JSON.parse(localStorage.getItem("sgy_teacher_auth_v1")||"null"); return (a&&a.name)||""; }catch(e){ return ""; } }
+  function canOpen(){ return !!me() || window.__sgyRulePreview===true; }
+
+  function ddayLabel(){
+    var p=(HOECHIK.meet||"2026-12-13").split("-");
+    var meet=new Date(+p[0], +p[1]-1, +p[2]);
+    var now=new Date();
+    var a=new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var b=new Date(meet.getFullYear(), meet.getMonth(), meet.getDate());
+    var d=Math.round((b-a)/86400000);
+    if(d>0) return "D-"+d;
+    if(d===0) return "오늘";
+    return "D+"+(-d);
+  }
+  function esc(s){
+    return String(s==null?"":s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function mark(s){
+    return esc(s).replace(/\[\[([\s\S]*?)\]\]/g,'<strong class="hkCh">$1</strong>');
+  }
+  function chev(){ return '<i class="ti ti-chevron-down hkChev"></i>'; }
+  function sid(id){ return "hk-"+String(id).replace(/\s+/g,"-"); }
+  function isNew(cur){ return !cur || /^\s*<신설>\s*$/.test(cur); }
+  function matchesFeat(id, feat){ return id===feat || id.indexOf(feat+" ")===0; }
+
+  function articleInner(a){
+    var html='<div class="hkBox">';
+    html+='<div class="hkLab">현행</div>';
+    if(isNew(a.current)) html+='<div class="hkTxt hkNew">새로 생긴 조항입니다.</div>';
+    else html+='<div class="hkTxt">'+esc(a.current)+'</div>';
+    html+='<div class="hkLab">개정안</div><div class="hkTxt">'+mark(a.revised)+'</div>';
+    if(String(a.why||"").trim()){
+      html+='<div class="hkWhy"><div class="k">왜 바뀌나요?</div><div class="t">'+esc(a.why)+'</div></div>';
+    }
+    html+="</div>";
+    return html;
+  }
+  function itemHTML(a, cls){
+    var t=a.title?('<div class="hkTit">'+esc(a.title)+"</div>"):"";
+    return '<details class="hkItem'+(cls?(" "+cls):"")+'" id="'+esc(sid(a.id))+'" data-id="'+esc(a.id)+'">'+
+      '<summary><div class="hkArt">'+esc(a.article||a.id)+t+"</div>"+chev()+"</summary>"+
+      articleInner(a)+"</details>";
+  }
+  function featuredHTML(){
+    var arts=HOECHIK.articles||[], html="";
+    (HOECHIK.featured||[]).forEach(function(feat){
+      var hits=arts.filter(function(a){ return matchesFeat(a.id, feat); });
+      if(!hits.length) return;
+      if(hits.length===1){ html+=itemHTML(hits[0]); return; }
+      var titles=hits.map(function(a){ return a.title; }).filter(Boolean);
+      var sub=titles.length?('<div class="hkTit">'+esc(titles.join(" · "))+"</div>"):"";
+      html+='<details class="hkItem" data-id="'+esc(feat)+'">'+
+        '<summary><div class="hkArt">'+esc(feat)+sub+"</div>"+chev()+"</summary>"+
+        '<div class="hkBox">'+hits.map(function(a){ return itemHTML(a,"hkSub"); }).join("")+"</div></details>";
+    });
+    return html;
+  }
+  function allHTML(){
+    var arts=HOECHIK.articles||[], ch=[];
+    arts.forEach(function(a){
+      var c=a.chapter||"기타";
+      if(!ch.length || ch[ch.length-1].name!==c) ch.push({name:c, items:[]});
+      ch[ch.length-1].items.push(a);
+    });
+    return ch.map(function(g,i){
+      return '<details class="hkChap" id="hk-ch-'+i+'">'+
+        "<summary>"+esc(g.name)+' <span style="font-weight:600;color:var(--tx3);font-size:12px">'+g.items.length+"</span>"+chev()+"</summary>"+
+        '<div class="hkChapBody">'+g.items.map(function(a){ return itemHTML(a); }).join("")+"</div></details>";
+    }).join("");
+  }
+  function pdfHTML(){
+    return (HOECHIK.pdfs||[]).map(function(p){
+      return '<a class="hkPdf" href="'+esc(p.href)+'" target="_blank" rel="noopener">'+
+        '<div class="ci"><i class="ti ti-file-type-pdf"></i></div>'+
+        '<div style="flex:1;min-width:0"><div class="nm">'+esc(p.title)+'</div><div class="ds">'+esc(p.ds)+"</div></div>"+
+        '<i class="ti ti-external-link ar"></i></a>';
+    }).join("");
+  }
+
+  var wrap=document.createElement("div");
+  wrap.id="rule66";
+  wrap.className="screen";
+  wrap.innerHTML='<div class="hkIn"><div class="hkBack" data-a="close"><i class="ti ti-arrow-left"></i>홈으로</div>'+
+    '<div class="hkHero"><div class="hkK">개정안</div>'+
+    '<div class="hkT">12월 13일 임시총회에서 의결 예정인 개정안</div>'+
+    '<div class="hkS">당회 승인을 거쳐 12월 27일부터 시행할 예정이에요</div>'+
+    '<div class="hkD" id="hkDday"></div></div>'+
+    '<div class="hkSum"><div class="hkSumT">한눈에 보기</div><ol class="hkSumL" id="hkSummary"></ol></div>'+
+    '<div class="hkSec">학생에게 해당하는 조항</div><div id="hkFeatured"></div>'+
+    '<div class="hkSec">전체 조항</div><div id="hkAll"></div>'+
+    '<div class="hkSec">전문 보기</div><div id="hkPdfs"></div>'+
+    '<div class="hkHint">바뀐 글자는 <b style="color:#c62828">빨간색 굵은 글씨</b>로 표시했어요.</div></div>';
+
+  var drawn=false;
+  function updateDday(){
+    var lab=ddayLabel();
+    var b=document.getElementById("homeRuleBadge"); if(b) b.textContent=lab;
+    var d=document.getElementById("hkDday"); if(d) d.textContent=lab;
+  }
+  function render(){
+    updateDday();
+    if(drawn) return;
+    var sum=document.getElementById("hkSummary");
+    if(sum) sum.innerHTML=(HOECHIK.summary||[]).map(function(s){ return "<li>"+esc(s)+"</li>"; }).join("");
+    var feat=document.getElementById("hkFeatured"); if(feat) feat.innerHTML=featuredHTML();
+    var all=document.getElementById("hkAll"); if(all) all.innerHTML=allHTML();
+    var pdfs=document.getElementById("hkPdfs"); if(pdfs) pdfs.innerHTML=pdfHTML();
+    drawn=true;
+  }
+  window.__renderRule=render;
+
+  var wantHash=false;
+  function openR(){
+    if(!wrap.parentNode) return;
+    render();
+    wrap.classList.add("on");
+    wrap.scrollTop=0;
+    document.body.style.overflow="hidden";
+    if(location.hash!=="#rule"){
+      try{ history.pushState(null,"","#rule"); }catch(e){}
+    }
+  }
+  function closeR(){
+    wrap.classList.remove("on");
+    document.body.style.overflow="";
+    if(location.hash==="#rule"){
+      try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+    }
+  }
+  function fromHash(){
+    if(location.hash==="#rule"){
+      if(canOpen()&&wrap.parentNode) openR();
+      else wantHash=true;
+    } else if(wrap.classList.contains("on")){
+      wrap.classList.remove("on");
+      document.body.style.overflow="";
+    }
+  }
+
+  function ensureHome(){
+    var panel=document.getElementById("s-home"); if(!panel) return;
+    var ex=document.getElementById("sgyRuleHome");
+    if(!SHOW_HOME){ if(ex) ex.remove(); return; }
+    if(ex){ updateDday(); return; }
+    var a=document.createElement("a");
+    a.id="sgyRuleHome"; a.className="campBtn"; a.href="#rule";
+    a.style.cssText="background:#fbf5f4;border-color:#efd3d0";
+    a.innerHTML='<div class="ci" style="background:#f4d9d6;color:#b42318"><i class="ti ti-book-2"></i></div>'+
+      '<div class="ct"><div class="t1" style="color:#8f2d3a">중고등부 회칙 개정안</div>'+
+      '<div class="t2" style="color:#a36a66" id="homeRuleDs">12월 13일 임시총회 의결 예정</div></div>'+
+      '<span id="homeRuleBadge" class="sgyRuleBadge"></span>';
+    panel.insertBefore(a, panel.firstChild);
+    updateDday();
+  }
+  function ensureArchive(){
+    var list=document.getElementById("archiveList"); if(!list) return;
+    var ar=document.getElementById("sgyRuleAr");
+    if(!ar){
+      ar=document.createElement("a");
+      ar.id="sgyRuleAr"; ar.className="arItem"; ar.href="#rule";
+      ar.innerHTML='<div class="ci" style="background:#f4d9d6;color:#b42318"><i class="ti ti-book-2"></i></div>'+
+        '<div class="ct"><div class="t1">중고등부 회칙 개정안</div>'+
+        '<div class="t2">12월 13일 임시총회 의결 예정 · 12월 27일 시행 예정</div></div>';
+      /* 지금은 홈 카드만 노출. 나중에 SHOW_HOME=false로 바꾸고 이 카드를 보이게 한다. */
+      list.insertBefore(ar, list.firstChild);
+    }
+    ar.style.display = SHOW_HOME ? "none" : "flex";
+  }
+
+  wrap.addEventListener("click",function(e){
+    var b=e.target.closest && e.target.closest("[data-a]");
+    if(b && b.getAttribute("data-a")==="close"){ e.preventDefault(); closeR(); }
+  });
+  document.addEventListener("click",function(e){
+    var t=e.target.closest && e.target.closest("#sgyRuleHome, #sgyRuleAr");
+    if(t){
+      e.preventDefault();
+      if(canOpen()) openR();
+      else { wantHash=true; try{ history.pushState(null,"","#rule"); }catch(e2){} }
+      return;
+    }
+    var nb=e.target.closest && e.target.closest("nav button");
+    if(nb && wrap.classList.contains("on")) closeR();
+  }, true);
+
+  if(typeof window.go==="function"){
+    var _go=window.go;
+    window.go=function(s){
+      if(wrap.classList.contains("on") && s!=="rule") closeR();
+      return _go.apply(this, arguments);
+    };
+  }
+
+  window.addEventListener("hashchange", fromHash);
+  function ready(fn){ if(document.readyState!=="loading") fn(); else document.addEventListener("DOMContentLoaded", fn); }
+  function tick(){
+    ensureHome(); ensureArchive();
+    if(wantHash && canOpen()){ wantHash=false; openR(); }
+  }
+  ready(function(){
+    document.body.appendChild(wrap);
+    ensureHome(); ensureArchive();
+    fromHash();
+    setInterval(tick, 1500);
+  });
 })();
 </script>
 
