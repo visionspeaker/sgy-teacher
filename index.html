@@ -5183,7 +5183,8 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   }
   function itemHTML(a, cls){
     var t=a.title?('<div class="hkTit">'+esc(a.title)+"</div>"):"";
-    return '<details class="hkItem'+(cls?(" "+cls):"")+'" id="'+esc(sid(a.id))+'" data-id="'+esc(a.id)+'">'+
+    /* 학생 해당 조항 묶음 안의 항(hkSub)은 처음부터 펼쳐 둔다 */
+    return '<details class="hkItem'+(cls?(" "+cls):"")+'" id="'+esc(sid(a.id))+'" data-id="'+esc(a.id)+'"'+(cls==="hkSub"?" open":"")+'>'+
       '<summary><div class="hkArt">'+esc(a.article||a.id)+t+"</div>"+chev()+"</summary>"+
       articleInner(a)+"</details>";
   }
