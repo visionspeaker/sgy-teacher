@@ -4764,14 +4764,14 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   var HOECHIK = {
   "meet": "2026-12-13",
   "start": "2026-12-27",
-  "status": "12월 13일 임시총회에서 의결 예정인 개정안",
+  "status": "12월 13일 임시총회에서 가결된 개정안",
   "summary": [
     "임원은 매년 12월 마지막 주 정기총회에서 직책별로 뽑아요. 회원 2명 이상의 추천을 받고, 투표수의 과반수를 얻으면 선출돼요.",
     "팬데믹 등으로 정상적인 총회를 열기 어렵거나 임원 후보가 없으면, 전년도 임원을 연임하게 하거나 담당 교역자와 부장 교사가 협의해 자격을 갖춘 회원 중에서 임원을 임명할 수 있어요.",
     "회장은 세례(입교)를 받은 학생만 할 수 있어요. 다른 임원은 세례(입교)를 받지 않았어도, 회원으로서 주일예배에 성실히 출석하고 예수님을 구주로 믿는 신앙고백을 하면 담당 교역자 확인을 거쳐 임원 후보가 될 수 있어요.",
     "임원의 임기는 선출(또는 임명)된 다음 해 1월 1일부터 12월 31일까지예요.",
     "정당한 이유 없이 6개월 동안 계속 나오지 않으면, 회의 출석 인원을 셀 때 재적에서 빠져요. 다시 나오면 재적에 다시 들어가요.",
-    "이 개정안은 2026년 12월 13일 임시총회에서 의결하고, 당회 승인을 거쳐 12월 27일부터 시행할 예정이에요."
+    "이 개정안은 2026년 12월 13일 임시총회에서 가결되었고, 당회 승인을 거쳐 12월 27일부터 시행할 예정이에요."
   ],
   "featured": [
     "제4조",
@@ -5127,14 +5127,14 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   ],
   "pdfs": [
     {
-      "title": "회칙 개정안 전문",
-      "ds": "2차 개정본(안) · 임시총회 의결 예정",
-      "href": "hoechik/중고등부_회칙_2차개정안_261213_안.pdf?v=261205"
+      "title": "회칙 2차 개정 전문",
+      "ds": "2차 개정본 · 12월 13일 임시총회 가결",
+      "href": "hoechik/중고등부_회칙_2차개정_261213.pdf?v=261214"
     },
     {
       "title": "신구 조문 대비표",
-      "ds": "바뀐 조항만 모아 본 자료(안)",
-      "href": "hoechik/중고등부_회칙_신구조문대비표_261213_안.pdf?v=261205"
+      "ds": "바뀐 조항만 모아 본 자료",
+      "href": "hoechik/중고등부_회칙_신구조문대비표_261213.pdf?v=261214"
     }
   ],
   "notes": [
@@ -5155,7 +5155,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
     var d=Math.round((b-a)/86400000);
     if(d>0) return "D-"+d;
     if(d===0) return "오늘";
-    return "D+"+(-d);
+    return "당회 승인중";
   }
   function esc(s){
     return String(s==null?"":s)
@@ -5218,7 +5218,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   function pdfPages(p){
     if(p.pages&&p.pages.length) return p.pages;
     var base=String(p.href||"").replace(/\?.*$/,"").replace(/\.pdf$/i,""), n=p.pageCount||4, out=[], i;
-    for(i=1;i<=n;i++) out.push(base+"-"+i+".png?v=261205");
+    for(i=1;i<=n;i++) out.push(base+"-"+i+".png?v=261214");
     return out;
   }
   function pdfHTML(){
@@ -5234,8 +5234,8 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   wrap.id="rule66";
   wrap.className="screen";
   wrap.innerHTML='<div class="hkIn"><div class="hkBack" data-a="close"><i class="ti ti-arrow-left"></i>홈으로</div>'+
-    '<div class="hkHero"><div class="hkK">개정안</div>'+
-    '<div class="hkT">12월 13일 임시총회에서 의결 예정인 개정안</div>'+
+    '<div class="hkHero"><div class="hkK">2차 개정</div>'+
+    '<div class="hkT">12월 13일 임시총회에서 가결된 개정안</div>'+
     '<div class="hkS">당회 승인을 거쳐 12월 27일부터 시행할 예정이에요</div>'+
     '<div class="hkD" id="hkDday"></div></div>'+
     '<div class="hkSum"><div class="hkSumT">한눈에 보기</div><ol class="hkSumL" id="hkSummary"></ol></div>'+
@@ -5353,8 +5353,8 @@ nav{grid-template-columns:repeat(4,1fr)!important}
     a.id="sgyRuleHome"; a.className="campBtn"; a.href="#rule";
     a.style.cssText="background:linear-gradient(120deg,#8f2d3a,#c4514a);border-color:#8f2d3a;box-shadow:0 8px 22px rgba(143,45,58,.24)";
     a.innerHTML='<div class="ci" style="background:rgba(255,255,255,.2);color:#fff"><i class="ti ti-book-2"></i></div>'+
-      '<div class="ct"><div class="t1" style="color:#fff">중고등부 회칙 개정안</div>'+
-      '<div class="t2" style="color:rgba(255,255,255,.92)" id="homeRuleDs">12월 13일 임시총회 의결 예정</div></div>'+
+      '<div class="ct"><div class="t1" style="color:#fff">중고등부 회칙 2차 개정</div>'+
+      '<div class="t2" style="color:rgba(255,255,255,.92)" id="homeRuleDs">12월 13일 임시총회 가결</div></div>'+
       '<span id="homeRuleBadge" class="sgyRuleBadge"></span>';
     panel.insertBefore(a, panel.firstChild);
     updateDday();
@@ -5366,8 +5366,8 @@ nav{grid-template-columns:repeat(4,1fr)!important}
       ar=document.createElement("a");
       ar.id="sgyRuleAr"; ar.className="arItem"; ar.href="#rule";
       ar.innerHTML='<div class="ci" style="background:#f4d9d6;color:#b42318"><i class="ti ti-book-2"></i></div>'+
-        '<div class="ct"><div class="t1">중고등부 회칙 개정안</div>'+
-        '<div class="t2">12월 13일 임시총회 의결 예정 · 12월 27일 시행 예정</div></div>';
+        '<div class="ct"><div class="t1">중고등부 회칙 2차 개정</div>'+
+        '<div class="t2">12월 13일 임시총회 가결 · 12월 27일 시행 예정</div></div>';
       /* 지금은 홈 카드만 노출. 나중에 SHOW_HOME=false로 바꾸고 이 카드를 보이게 한다. */
       list.insertBefore(ar, list.firstChild);
     }
