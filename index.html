@@ -5638,7 +5638,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
       h+='<div class="sccDay"><div class="sccDayT">'+(+sd.slice(4,6))+'월 '+(+sd.slice(6,8))+'일 ('+DOW[sdt.getDay()]+')'+(sdt.getDay()===0||sdt.getDay()===6?' <span class="sccWkTag">주말</span>':'')+'</div>';
       if(!gs2.length) h+='<div class="sccMsg sm">이 날은 등록된 학사일정이 없어요.</div>';
       gs2.forEach(function(x){
-        h+='<div class="sccEv c-'+x.c+'"><div class="sccEvH"><span class="sccTag c-'+x.c+'">'+CATN[x.c]+'</span><b>'+esc(x.label)+'</b></div><div class="sccSch">'+esc(schoolText(x.list))+'</div>';
+        h+='<div class="sccEv c-'+x.c+'"><div class="sccEvH"><span class="sccTag c-'+x.c+'">'+CATN[x.c]+'</span><b>'+esc(x.label)+'</b></div><div class="sccSch">'+((typeof window.__calNamesHTML==='function'&&window.__calNamesHTML(x,schoolText(x.list),esc))||esc(schoolText(x.list)))+'</div>';
         var notes=[];
         x.list.forEach(function(it){
           var e=it.e, parts=[];
@@ -5729,5 +5729,72 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   ready(function(){ tick(); setInterval(tick, 1200); });
 })();
 </script>
+
+<script>
+/* cal1216 names: 교사앱 학사일정 일자별 목록에 학교별 학생 이름 표시 (교사앱 전용, 로그인 후 학사일정 화면을 열 때만 불러옴) */
+(function(){
+  var SID="1-moFQc8npkYh3ARL4SIpIB-Yft60d9srv7YBrmWpXXo";
+  var SCH_CSV="https://docs.google.com/spreadsheets/d/"+SID+"/gviz/tq?tqx=out:csv&gid=236992062"; /* 학생학교 탭 */
+  var ROS_CSV="https://docs.google.com/spreadsheets/d/"+SID+"/gviz/tq?tqx=out:csv&gid=1874453017"; /* 명단 탭 */
+  var bySch=null, loading=null, failed=0;
+  function parseCSV(t){var rows=[],row=[],cur="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++;}else q=false;}else cur+=c;}else{if(c=='"')q=true;else if(c==','){row.push(cur);cur="";}else if(c=='\n'){row.push(cur);rows.push(row);row=[];cur="";}else if(c!='\r')cur+=c;}}if(cur||row.length){row.push(cur);rows.push(row);}return rows;}
+  function key(n){ return String(n||'').replace(/\([^)]*\)/g,'').replace(/\s+/g,''); }
+  function loggedIn(){ try{ var a=JSON.parse(localStorage.getItem('sgy_teacher_auth_v1')||'null'); return !!(a&&a.name); }catch(e){ return false; } }
+  function get(u){ return fetch(u+'&cb='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }); }
+  function build(schT, rosT){
+    var S=parseCSV(schT), R=parseCSV(rosT);
+    if(!S.length || (S[0][0]||'').trim()!=='이름' || (S[0][1]||'').trim()!=='학교') throw 0; /* 다른 탭으로 폴백된 경우 */
+    var grade={};
+    for(var i=2;i<R.length;i++){ var nm=key(R[i][1]); var g=(R[i][4]||'').trim(); if(nm && /^(중|고)[1-3]$/.test(g) && !grade[nm]) grade[nm]=g; }
+    var m={}, seen={};
+    for(var j=1;j<S.length;j++){
+      var n=(S[j][0]||'').trim(), sc=(S[j][1]||'').trim();
+      if(!n || !sc || seen[key(n)]) continue; seen[key(n)]=1;
+      (m[sc]=m[sc]||[]).push({n:n, g:grade[key(n)]||''});
+    }
+    return m;
+  }
+  function loadNames(){
+    if(bySch || loading || !loggedIn()) return;
+    if(failed && Date.now()-failed<60000) return;
+    loading=Promise.all([get(SCH_CSV),get(ROS_CSV)]).then(function(t){
+      bySch=build(t[0],t[1]); loading=null;
+      var w=document.getElementById('cal1216');
+      if(w && w.classList.contains('on') && window.__calMount) window.__calMount(document.getElementById('calRoot'));
+    }).catch(function(){ loading=null; failed=Date.now(); });
+  }
+  function namesFor(it){
+    var list=(bySch && bySch[it.s.id])||[];
+    var g=String(it.e.g||'').replace(/[^1-3]/g,'');
+    return list.filter(function(x){
+      if(!g) return true;
+      if(!x.g) return false;
+      return x.g.charAt(0)===it.s.lv && g.indexOf(x.g.charAt(1))>=0;
+    }).map(function(x){ return x.n; });
+  }
+  window.__calNamesHTML=function(x, txt, esc){
+    if(!bySch) return null;
+    var list=x.list||[];
+    if(!list.length || list.length>3) return null;      /* 학교가 많으면(방학·공휴일 등) 이름 생략 */
+    var any=false;
+    var h=list.map(function(it){
+      var ns=namesFor(it); if(ns.length) any=true;
+      return '<span class="sccSN1"><span class="sccSN">'+esc(it.s.id)+'</span>'+(ns.length?'<span class="sccStu">'+ns.map(esc).join(', ')+'</span>':'')+'</span>';
+    }).join('<span class="sccSSep"> · </span>');
+    return any ? h : null;
+  };
+  document.addEventListener('click',function(ev){
+    if(ev.target.closest && ev.target.closest('#calTile, a[href$="#calendar"], .dlGo[href="#calendar"]')) loadNames();
+  },true);
+  window.addEventListener('hashchange',function(){ if(location.hash==='#calendar') loadNames(); });
+  if(location.hash==='#calendar') loadNames();
+})();
+</script>
+<style>
+/* cal1216 names */
+#cal1216 .sccSN1{display:inline}
+#cal1216 .sccStu{display:inline;margin-left:5px;padding:0 6px;border-radius:7px;background:rgba(120,120,128,.10);color:var(--tx2);font-size:11.5px;line-height:1.6;font-weight:500}
+#cal1216 .sccSSep{color:var(--tx3)}
+</style>
 </body>
 </html>
