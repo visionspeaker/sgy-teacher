@@ -64,6 +64,55 @@
 #s-home .grid.grid-top .ic.ar{background:linear-gradient(135deg,#9aa4b2,#6b7684)}
 #s-home .grid.grid-top .ic.no{background:linear-gradient(135deg,#8b97a8,#5b6775)!important}
 #s-home .grid.grid-top .ic.no i{color:#fff}
+/* cal1216 */
+.sccBody{padding-bottom:10px}
+.sccMsg{padding:26px 10px;text-align:center;color:var(--tx2);font-size:13.5px;line-height:1.6}
+.sccMsg.sm{padding:12px 4px;text-align:left}
+.sccFil{display:flex;gap:6px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.sccChip{border:1px solid var(--line);background:var(--surface);color:var(--tx2);font:inherit;font-size:12.5px;font-weight:600;border-radius:999px;padding:6px 13px;cursor:pointer}
+.sccChip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.sccSel{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--tx);font:inherit;font-size:12.5px;border-radius:10px;padding:6px 8px;max-width:130px}
+.sccNav{display:flex;align-items:center;justify-content:space-between;margin:12px 0 8px}
+.sccNav button{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--tx);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sccMT{font-size:17px;font-weight:700;color:var(--tx)}
+.sccGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.sccWeeks{display:flex;flex-direction:column;gap:4px;margin:0 -8px}
+.sccDow{margin:0 -8px 4px}
+.sccDow div{text-align:center;font-size:12px;font-weight:700;color:var(--tx3);padding:3px 0}
+.sccC{min-height:92px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:5px 3px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0}
+.sccC.empty{background:transparent;border-color:transparent;cursor:default}
+.sccC .sccD{font-size:13px;font-weight:700;color:var(--tx);line-height:1.3;text-align:center;display:flex;justify-content:center;align-items:baseline;gap:3px;flex-wrap:wrap}
+.sccC.hol .sccD{color:#e2574c}
+.sccHolN{font-size:9.5px;font-weight:600;color:#e2574c}
+.sccC.today .sccD{color:var(--primary)}
+.sccC.sel{border-color:var(--primary);box-shadow:0 0 0 1.5px var(--primary) inset;background:var(--primary-soft)}
+.sccDot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#a09eb8}
+.sccDot.c-grad{background:#7c5cbf}.sccDot.c-vac{background:#2f80ed}.sccDot.c-adm{background:#1f9d63}.sccDot.c-hol{background:#e2574c}.sccDot.c-etc{background:#b8b6c9}
+.sccMini{display:flex;flex-direction:column;gap:2px}
+.sccMini span{display:block;font-size:10.5px;letter-spacing:-.2px;line-height:1.25;border-radius:4px;padding:1px 3px;text-align:center;word-break:keep-all;overflow-wrap:break-word;}
+.sccMini span .sccS{white-space:nowrap;font-weight:600}
+.sccMini .c-grad{background:#efe9fb;color:#5b3fa3}.sccMini .c-vac{background:#e4f0ff;color:#1f63c4}.sccMini .c-adm{background:#e1f5ec;color:#157a4c}.sccMini .c-hol{background:#fde8e6;color:#c0392b}.sccMini .c-etc{background:#f1f0f5;color:#6b6984}
+.sccMini .c-more{background:transparent;color:var(--tx3);font-size:10px;padding:0}
+.sccWknd{margin-top:auto;font-size:9.5px;line-height:1.3;color:#c0392b;background:#fff4f3;border:1px dashed #f1b9b3;border-radius:5px;padding:1px 2px;text-align:center;word-break:keep-all;cursor:pointer}
+.sccLeg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:9px 3px 0;font-size:11px;color:var(--tx2)}
+.sccLeg span{display:inline-flex;align-items:center;gap:4px}
+.sccLeg .sccLegW{flex-basis:100%;color:var(--tx3);font-size:10.5px}
+.sccDay{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:13px 14px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.sccDayT{font-size:15px;font-weight:700;color:var(--tx);margin-bottom:8px}
+.sccWkTag{font-size:10.5px;font-weight:700;color:#c0392b;background:#fde8e6;border-radius:6px;padding:2px 6px;vertical-align:1px}
+.sccEv{border-left:3px solid #b8b6c9;padding:6px 0 6px 10px;margin-top:6px}
+.sccEv.c-grad{border-color:#7c5cbf}.sccEv.c-vac{border-color:#2f80ed}.sccEv.c-adm{border-color:#1f9d63}.sccEv.c-hol{border-color:#e2574c}
+.sccEvH{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--tx);flex-wrap:wrap}
+.sccTag{font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 6px;background:#f1f0f5;color:#6b6984}
+.sccTag.c-grad{background:#efe9fb;color:#5b3fa3}.sccTag.c-vac{background:#e4f0ff;color:#1f63c4}.sccTag.c-adm{background:#e1f5ec;color:#157a4c}.sccTag.c-hol{background:#fde8e6;color:#c0392b}
+.sccSch{font-size:12.5px;color:var(--tx2);margin-top:3px;line-height:1.5;word-break:keep-all}
+.sccNote{font-size:11.5px;color:var(--tx3);margin-top:3px;line-height:1.5}
+.sccSrc{font-size:11px;color:var(--tx3);margin:12px 4px 0;line-height:1.5}
+
+#cal1216{display:none;position:fixed;inset:0;z-index:18;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#cal1216.on{display:block}
+#cal1216 .calIn{max-width:520px;margin:0 auto;padding:6px 16px calc(80px + env(safe-area-inset-bottom))}
+#cal1216 .calBack{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--tx2);margin:14px 2px 0;cursor:pointer}
 </style>
 
 
@@ -424,9 +473,9 @@
           <div class="ic tl"><i class="ti ti-calendar-event"></i></div>
           <div class="nm">연간계획</div><div class="ds">한 해 일정과 행사</div>
         </div>
-        <div class="tile" id="planTile52" role="button">
-          <div class="ic" style="background:linear-gradient(135deg,#7fae8f,#3f6f52)"><i class="ti ti-presentation"></i></div>
-          <div class="nm">기획팀</div><div class="ds">회의·안건·행사·의사결정</div>
+        <div class="tile" id="calTile" role="button">
+          <div class="ic bl"><i class="ti ti-calendar-month"></i></div>
+          <div class="nm">학사일정</div><div class="ds">학교별 학사일정</div>
         </div>
         <div class="tile" onclick="go('contact')">
           <div class="ic bl"><i class="ti ti-mail"></i></div>
@@ -1626,7 +1675,7 @@ const CONTACT_API = "https://script.google.com/macros/s/AKfycbwvVVB1-rTMOs7ZfICm
 </style>
 <script>
 (function(){
- var MENUS=[["home","홈","ti-home"],["attend","출석체크","ti-calendar-check"],["offering","헌금 현황","ti-coin"],["share","공유 링크","ti-link"],["plan","연간계획","ti-calendar"],["contact","문의하기","ti-message"],["planning","기획팀","ti-presentation"],["minutes","교사 회의록","ti-file-text"],["archive","아카이브","ti-archive"]];
+ var MENUS=[["home","홈","ti-home"],["attend","출석체크","ti-calendar-check"],["offering","헌금 현황","ti-coin"],["share","공유 링크","ti-link"],["plan","연간계획","ti-calendar"],["calendar","학사일정","ti-calendar-month"],["contact","문의하기","ti-message"],["planning","기획팀","ti-presentation"],["minutes","교사 회의록","ti-file-text"],["archive","아카이브","ti-archive"]];
  function base(){return (location.origin+location.pathname).replace(/index\.html$/,"");}
  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
  function copy(t){ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(function(){fb(t);});}else fb(t); }
@@ -5427,5 +5476,258 @@ nav{grid-template-columns:repeat(4,1fr)!important}
 })();
 </script>
 
+<script>
+/* cal1216 v2: 학교별 학사일정 캘린더 (월~금 5칸, 순수 JS, 외부 라이브러리 없음) */
+(function(){
+  var DATA_URL='calendar.json';
+  var DOW=['일','월','화','수','목','금','토'];
+  var WD=['월','화','수','목','금'];
+  var CATS=[['grad','졸업·종업식'],['vac','방학'],['adm','입학·OT·예비소집'],['hol','공휴일'],['etc','기타 일정']];
+  var CATN={}; CATS.forEach(function(c){CATN[c[0]]=c[1];});
+  var data=null, loading=null, schools={}, order={};
+  var st={y:0,m:0,lv:'all',sch:'',sel:''};
+  var root=null;
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function pad(n){return (n<10?'0':'')+n;}
+  function ymd(y,m,d){return ''+y+pad(m+1)+pad(d);}
+  function fmtD(s){return (+s.slice(4,6))+'/'+(+s.slice(6,8));}
+  function toD(s){return new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8));}
+  function fromD(x){return ymd(x.getFullYear(),x.getMonth(),x.getDate());}
+  function addD(s,n){var x=toD(s); x.setDate(x.getDate()+n); return fromD(x);}
+  function load(){
+    if(data) return Promise.resolve(data);
+    if(loading) return loading;
+    loading=fetch(DATA_URL+'?v=261216',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+      data=j; (j.schools||[]).forEach(function(s,i){ schools[s.id]=s; order[s.id]=i; }); return j;
+    }).catch(function(e){ loading=null; throw e; });
+    return loading;
+  }
+  function normHol(n){ return /설/.test(n)?'설날':n; }
+  function shortNm(n){ return String(n).replace(/O\.T/g,'OT').replace(/\((\d[^)]*)\)/g,''); }
+  /* 하루에 해당하는 일정 모으기 */
+  function dayItems(day){
+    var out=[], all=[].concat(data.events||[], data.extra||[]);
+    all.forEach(function(e){
+      var s=schools[e.s]; if(!s) return;
+      if(st.lv!=='all' && s.lv!==st.lv) return;
+      if(st.sch && e.s!==st.sch) return;
+      if(e.e){ if(day<e.d||day>e.e) return; out.push({e:e,s:s,key:'vac|'+e.n,label:e.n+(day===e.d?' 시작':' 중'),c:'vac'}); }
+      else { if(e.d!==day) return;
+        var nm=e.c==='hol'?normHol(e.n):e.n;
+        out.push({e:e,s:s,key:e.c+'|'+nm,label:nm,c:e.c}); }
+    });
+    return out;
+  }
+  function group(items){
+    var g={}, arr=[];
+    items.forEach(function(it){
+      if(!g[it.key]){ g[it.key]={key:it.key,label:it.label,c:it.c,list:[]}; arr.push(g[it.key]); }
+      if(!g[it.key].list.some(function(x){return x.s.id===it.s.id;})) g[it.key].list.push(it);
+    });
+    var rank={grad:0,adm:1,hol:2,vac:3,etc:4};
+    arr.forEach(function(x){ x.list.sort(function(a,b){return order[a.s.id]-order[b.s.id];}); });
+    arr.sort(function(a,b){ return rank[a.c]-rank[b.c]; });
+    return arr;
+  }
+  function poolSize(){
+    return (data.schools||[]).filter(function(s){ return (st.lv==='all'||s.lv===st.lv) && (!st.sch||s.id===st.sch); }).length;
+  }
+  function schoolText(list){
+    var ids=list.map(function(x){return x.s.id;});
+    var pool=poolSize();
+    if(ids.length>1 && ids.length===pool) return st.sch?ids[0]:(st.lv==='중'?'중학교 전체':st.lv==='고'?'고등학교 전체':'전체 학교');
+    return ids.join(' · ');
+  }
+  /* 칸 안에 넣을 짧은 이름: 1~2개교면 학교명, 많으면 학교 수 */
+  function cellLabel(x){
+    var ids=x.list.map(function(it){return it.s.id;}), nm=shortNm(x.label);
+    if(x.c==='vac') nm=x.label.replace(/ (시작|중)$/,'');
+    nm=nm.replace(/\s+/g,'');
+    if(ids.length===1) return nm+'·'+ids[0];
+    if(ids.length===2 && x.c!=='vac') return nm+'·'+ids.join('·');
+    if(ids.length===poolSize() && poolSize()>2 && x.c==='hol') return nm+' · 전체';
+    return nm.replace(/\s+/g,'')+' '+ids.length+'교';
+  }
+  function cellHTML(x){
+    var ids=x.list.map(function(it){return it.s.id;}), nm=shortNm(x.label).replace(/\s+/g,'');
+    if(x.c==='vac') nm=x.label.replace(/ (시작|중)$/,'');
+    nm=nm.replace(/^신입생(?=예비소집)/,'');
+    if(ids.length===1) return esc(nm)+'<br><span class="sccS">·'+esc(ids[0])+'</span>';
+    if(ids.length===2 && x.c!=='vac') return esc(nm)+'<br><span class="sccS">·'+esc(ids.join('·'))+'</span>';
+    if(ids.length===poolSize() && poolSize()>2 && x.c==='hol') return esc(nm)+' · 전체';
+    return esc(nm)+' '+ids.length+'교';
+  }
+  function cellLines(ds){
+    var gs=group(dayItems(ds)).filter(function(x){ return x.c!=='hol' && (x.c!=='vac' || /시작/.test(x.label)); });
+    var grad=gs.filter(function(x){return x.c==='grad';});
+    if(grad.length>1){
+      var ids=[], list=[];
+      grad.forEach(function(g){ g.list.forEach(function(it){ if(ids.indexOf(it.s.id)<0){ ids.push(it.s.id); list.push(it); } }); });
+      list.sort(function(a,b){return order[a.s.id]-order[b.s.id];});
+      var merged={key:'grad|all',label:'졸업·종업식',c:'grad',list:list};
+      var out=[], done=false;
+      gs.forEach(function(x){ if(x.c!=='grad') out.push(x); else if(!done){ out.push(merged); done=true; } });
+      gs=out;
+    } else if(grad.length===1){ grad[0].label=shortNm(grad[0].label); }
+    return gs;
+  }
+  /* 그 주의 토·일 일정 (칸이 없는 주말) */
+  function weekendInfo(fri){
+    var out=[], seen={};
+    [addD(fri,1),addD(fri,2)].forEach(function(day){
+      var items=dayItems(day);
+      group(items).forEach(function(x){
+        if(x.c==='vac'){ x.list=x.list.filter(function(it){ return it.e.d===day; }); if(!x.list.length) return; }
+        var k=x.key; if(seen[k]) { seen[k].days.push(day); return; }
+        x.e0=x.list[0].e.n; seen[k]={g:x,days:[day],first:day}; out.push(seen[k]);
+      });
+    });
+    return out;
+  }
+  function render(){
+    if(!root) return;
+    if(!data){ root.querySelector('.sccBody').innerHTML='<div class="sccMsg">학사일정을 불러오는 중…</div>';
+      load().then(render).catch(function(){ root.querySelector('.sccBody').innerHTML='<div class="sccMsg">학사일정을 불러오지 못했어요.<br>잠시 후 다시 열어 주세요.</div>'; });
+      return; }
+    var y=st.y,m=st.m, dim=new Date(y,m+1,0).getDate();
+    var today=new Date(), tStr=ymd(today.getFullYear(),today.getMonth(),today.getDate());
+    var h='';
+    /* 필터 */
+    h+='<div class="sccFil">'+[['all','전체'],['중','중학교'],['고','고등학교']].map(function(f){
+      return '<button type="button" class="sccChip'+(st.lv===f[0]?' on':'')+'" data-lv="'+f[0]+'">'+f[1]+'</button>'; }).join('');
+    h+='<select class="sccSel" aria-label="학교 선택"><option value="">학교 전체</option>'+(data.schools||[]).filter(function(s){return st.lv==='all'||s.lv===st.lv;}).map(function(s){
+      return '<option value="'+esc(s.id)+'"'+(st.sch===s.id?' selected':'')+'>'+esc(s.id)+'</option>'; }).join('')+'</select></div>';
+    /* 월 이동 */
+    h+='<div class="sccNav"><button type="button" class="sccPv" aria-label="이전 달"><i class="ti ti-chevron-left"></i></button><div class="sccMT">'+y+'년 '+(m+1)+'월</div><button type="button" class="sccNx" aria-label="다음 달"><i class="ti ti-chevron-right"></i></button></div>';
+    /* 월~금 격자 */
+    h+='<div class="sccGrid sccDow">'+WD.map(function(d){return '<div>'+d+'</div>';}).join('')+'</div><div class="sccWeeks">';
+    var firstD=ymd(y,m,1), fd=toD(firstD), back=(fd.getDay()+6)%7; /* 월요일까지 거슬러 */
+    var mon=addD(firstD,-back), lastD=ymd(y,m,dim);
+    var wkNotes=[];
+    while(mon<=lastD){
+      var days=[]; for(var i=0;i<5;i++) days.push(addD(mon,i));
+      var inMonth=days.filter(function(ds){return ds>=firstD&&ds<=lastD;});
+      var fri=days[4];
+      if(inMonth.length){
+        h+='<div class="sccGrid sccWk">';
+        days.forEach(function(ds){
+          if(ds<firstD||ds>lastD){ h+='<div class="sccC empty"></div>'; return; }
+          var d=+ds.slice(6,8), items=dayItems(ds), gs=group(items);
+          var hol=items.some(function(it){return it.c==='hol';});
+          var lines=cellLines(ds);
+          var wk = (ds===inMonth[inMonth.length-1]) ? weekendInfo(fri).filter(function(w){ return w.days.some(function(x){ return x.slice(0,6)===firstD.slice(0,6); }); }) : [];
+          h+='<div class="sccC'+(ds===st.sel?' sel':'')+(ds===tStr?' today':'')+(hol?' hol':'')+'" data-d="'+ds+'">'+
+            '<div class="sccD">'+d+(hol?'<span class="sccHolN">'+esc(shortNm(normHol(items.filter(function(it){return it.c==='hol';})[0].e.n)))+'</span>':'')+'</div>'+
+            '<div class="sccMini">'+lines.slice(0,3).map(function(x){return '<span class="c-'+x.c+'">'+cellHTML(x)+'</span>';}).join('')+
+            (lines.length>3?'<span class="c-more">+'+(lines.length-3)+'</span>':'')+'</div>'+
+            (wk.length?'<div class="sccWknd" data-w="'+wk[0].first+'">주말 '+wk.map(function(w){
+                var dd=w.days.map(function(x){return +x.slice(6,8);}).join('·');
+                return esc(dd+'일 '+(w.g.c==='vac'?w.g.list.length+'교 '+w.g.e0+' 시작':shortNm(w.g.label))); }).join(', ')+'</div>':'')+
+            '</div>';
+        });
+        h+='</div>';
+      }
+      mon=addD(mon,7);
+    }
+    h+='</div>';
+    h+='<div class="sccLeg">'+CATS.map(function(c){return '<span><i class="sccDot c-'+c[0]+'"></i>'+c[1]+'</span>';}).join('')+'<span class="sccLegW">토·일 일정은 금요일 칸 아래 「주말」에 표시돼요</span></div>';
+    /* 선택한 날 */
+    if(st.sel){
+      var sd=st.sel, sdt=toD(sd);
+      var gs2=group(dayItems(sd));
+      h+='<div class="sccDay"><div class="sccDayT">'+(+sd.slice(4,6))+'월 '+(+sd.slice(6,8))+'일 ('+DOW[sdt.getDay()]+')'+(sdt.getDay()===0||sdt.getDay()===6?' <span class="sccWkTag">주말</span>':'')+'</div>';
+      if(!gs2.length) h+='<div class="sccMsg sm">이 날은 등록된 학사일정이 없어요.</div>';
+      gs2.forEach(function(x){
+        h+='<div class="sccEv c-'+x.c+'"><div class="sccEvH"><span class="sccTag c-'+x.c+'">'+CATN[x.c]+'</span><b>'+esc(x.label)+'</b></div><div class="sccSch">'+esc(schoolText(x.list))+'</div>';
+        var notes=[];
+        x.list.forEach(function(it){
+          var e=it.e, parts=[];
+          if(e.g) parts.push(e.g.split('').join('·')+'학년');
+          if(e.t) parts.push(e.t);
+          if(e.src) parts.push('학교 홈페이지');
+          if(parts.length) notes.push(it.s.id+' '+parts.join(', '));
+        });
+        if(x.c==='vac'){
+          var byR={}, rs=[];
+          x.list.forEach(function(it){ var k=fmtD(it.e.d)+'~'+fmtD(it.e.e); if(!byR[k]){ byR[k]=[]; rs.push(k); } byR[k].push(it.s.id); });
+          h+='<div class="sccNote">'+(rs.length===1?esc(rs[0]):rs.map(function(k){ return esc(k+' '+byR[k].join(' · ')); }).join('<br>'))+'</div>';
+        } else if(notes.length && x.c!=='hol') h+='<div class="sccNote">'+notes.map(esc).join('<br>')+'</div>';
+        h+='</div>';
+      });
+      h+='</div>';
+    }
+    h+='<div class="sccSrc">출처: 나이스 학사일정 · 학교 홈페이지'+(data.updated?' ('+esc(data.updated)+' 기준)':'')+'<br>학교 사정에 따라 바뀔 수 있어요.</div>';
+    root.querySelector('.sccBody').innerHTML=h;
+  }
+  function clampSel(){
+    var dim=new Date(st.y,st.m+1,0).getDate();
+    if(st.sel){ var dd=+st.sel.slice(6,8); st.sel=ymd(st.y,st.m,Math.min(dd,dim)); }
+  }
+  function scrollToDay(){
+    var box=root.querySelector('.sccDay'); if(box){ var top=box.getBoundingClientRect().top; if(top>window.innerHeight-120) box.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+  }
+  function bind(){
+    root.addEventListener('click',function(ev){
+      var t=ev.target;
+      var chip=t.closest('.sccChip'); if(chip){ st.lv=chip.getAttribute('data-lv'); if(st.sch && schools[st.sch] && st.lv!=='all' && schools[st.sch].lv!==st.lv) st.sch=''; render(); return; }
+      if(t.closest('.sccPv')){ st.m--; if(st.m<0){st.m=11;st.y--;} clampSel(); render(); return; }
+      if(t.closest('.sccNx')){ st.m++; if(st.m>11){st.m=0;st.y++;} clampSel(); render(); return; }
+      var w=t.closest('.sccWknd'); if(w){ st.sel=w.getAttribute('data-w'); render(); scrollToDay(); return; }
+      var c=t.closest('.sccC[data-d]'); if(c){ st.sel=c.getAttribute('data-d'); render(); scrollToDay(); return; }
+    });
+    root.addEventListener('change',function(ev){ if(ev.target.classList.contains('sccSel')){ st.sch=ev.target.value; render(); } });
+  }
+  window.__calMount=function(el){
+    if(root===el) { render(); return; }
+    root=el; root.innerHTML='<div class="sccBody"></div>'; bind();
+    var now=new Date();
+    if(!st.y){
+      var y=now.getFullYear(), m=now.getMonth();
+      if(ymd(y,m,1)<'20261201'){ y=2026; m=11; }
+      st.y=y; st.m=m; st.sel=ymd(y,m,now.getDate());
+      if(st.sel.slice(0,6)!==ymd(y,m,1).slice(0,6)) st.sel=ymd(y,m,1);
+    }
+    render();
+  };
+  window.__calState=st;
+})();
+
+/* cal1216: 캘린더 화면 (rule66과 같은 방식의 덮개 화면) */
+(function(){
+  var wrap=document.createElement("div");
+  wrap.id="cal1216"; wrap.className="screen";
+  wrap.innerHTML='<div class="calIn"><div class="calBack" data-a="close"><i class="ti ti-arrow-left"></i> 홈으로</div>'+
+    '<div class="sec-t">학사일정 · 학교별</div><div id="calRoot"></div></div>';
+  document.body.appendChild(wrap);
+  function show(){ wrap.classList.add("on"); wrap.scrollTop=0; document.body.style.overflow="hidden"; window.__calMount(document.getElementById("calRoot")); }
+  function openC(){ show(); if(location.hash!=="#calendar"){ try{ history.pushState(null,"","#calendar"); }catch(e){} } }
+  function closeC(){ wrap.classList.remove("on"); document.body.style.overflow="";
+    if(location.hash==="#calendar"){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} } }
+  window.__calOpen=openC;
+  document.addEventListener("click",function(ev){
+    if(ev.target.closest&&ev.target.closest("#calTile")){ openC(); return; }
+    if(ev.target.closest&&wrap.contains(ev.target)&&ev.target.closest('[data-a="close"]')){ closeC(); return; }
+    var a=ev.target.closest&&ev.target.closest('a[href$="#calendar"], .dlGo[href="#calendar"]');
+    if(a){ ev.preventDefault(); openC(); }
+  });
+  function fromHash(){ if(location.hash==="#calendar") show(); else if(wrap.classList.contains("on")){ wrap.classList.remove("on"); document.body.style.overflow=""; } }
+  window.addEventListener("hashchange",fromHash); window.addEventListener("popstate",fromHash);
+  if(location.hash==="#calendar") fromHash();
+})();
+</script>
+<script>
+/* cal1216 v3: 기획팀 타일을 아카이브로 이동 (id planTile52 유지 → 기존 클릭 처리 그대로) */
+(function(){
+  function tick(){
+    var list=document.getElementById("archiveList"); if(!list) return;
+    if(document.getElementById("planTile52")) return;
+    var a=document.createElement("div"); a.className="arItem"; a.id="planTile52"; a.setAttribute("role","button"); a.style.cursor="pointer";
+    a.innerHTML='<div class="ci" style="background:linear-gradient(135deg,#7fae8f,#3f6f52);color:#fff"><i class="ti ti-presentation"></i></div><div class="ct"><div class="t1">기획팀</div><div class="t2">회의·안건·행사·의사결정</div></div><i class="ti ti-chevron-right ar"></i>';
+    list.appendChild(a);
+  }
+  function ready(fn){ if(document.readyState!=="loading") fn(); else document.addEventListener("DOMContentLoaded",fn); }
+  ready(function(){ tick(); setInterval(tick, 1200); });
+})();
+</script>
 </body>
 </html>
