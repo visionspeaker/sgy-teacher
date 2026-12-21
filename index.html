@@ -821,6 +821,8 @@ function go(s, keepScroll, skipHash){
 })();
 
 // ── 앱 내 출석체크: 명단은 시트에서 읽고, 저장은 Apps Script로 기록 ──
+/* 2027 전환(진급·담임 이동) 시각 = 한국 시각 2026-12-29 0시. 명단 탭은 같은 날 0:30 서버가 진급시키고 그 직전 명단을 '2026명단(보관)'에 복사 */
+window.__SGY_Y27=Date.UTC(2026,11,28,15);
 (function(){
   const ATTEND_API = "https://script.google.com/macros/s/AKfycbynttLT1S2F3OjVW345W3NUijszhXpnUmeTfZObxb6W3I4wxUmqrj5HgPK5gFqAiri5/exec"; // Apps Script 웹앱(교회 계정)
   const ATT_CSV = "https://docs.google.com/spreadsheets/d/1-moFQc8npkYh3ARL4SIpIB-Yft60d9srv7YBrmWpXXo/gviz/tq?tqx=out:csv&gid=1874453017";
@@ -916,7 +918,9 @@ function go(s, keepScroll, skipHash){
   curDate = toSun(new Date()); renderDate();
 
   let saved={}; // 반별 저장 여부
-  const SUBTEACH={ '중1':'최영세', '중2남':'최시혁' }; // 반별 부담임
+  const SUB26={ '중1':'최영세', '중2남':'최시혁' }, SUB27={ '중1':'강민희', '중2':'최영세', '중3남':'이다온' }; // 반별 부담임(2026 / 2027)
+  const isNew=()=> Date.now()>=window.__SGY_Y27 && curDate && curDate.getTime()>=window.__SGY_Y27;   // 전환 뒤 + 2027 주일
+  const SUBTEACH=new Proxy({},{ get:(o,k)=> (isNew()?SUB27:SUB26)[k] });
   const toast=(m)=>{ try{ if(typeof showToast==='function') showToast(m); }catch(e){} };
   const isReg=(s)=> s.cls!=='새친구';   // 재적(장결은 명단에서 제외됨)
 
@@ -1083,10 +1087,22 @@ function go(s, keepScroll, skipHash){
     out.sort((a,b)=>a._o-b._o); out.forEach(s=>{ delete s._o; });
     return out;
   }
+  /* 전환(12/29) 뒤 2026 주일을 볼 때: 진급 전 명단('2026명단(보관)')으로 학년·담임·빠진 반을 채운다. 탭이 아직 없으면 현재 명단 */
+  let roster26=null;
+  function oldBase(){
+    if(Date.now()<window.__SGY_Y27 || curDate.getTime()>=window.__SGY_Y27) return Promise.resolve(null);
+    if(roster26) return Promise.resolve(roster26);
+    return txt(WEEK_CSV(encodeURIComponent('2026명단(보관)'))).then(csv=>{
+      const rows=parseCSV(csv); if(csv.trim()===baseCsv || !rows[1] || (rows[1][3]||'').trim()!=='반') return null;   /* 탭 없음 → 다른 탭이 돌아옴 */
+      const r=parseRoster(csv,false); if(r.length) roster26=r; return roster26;
+    }).catch(()=>null);
+  }
   function loadFrozen(token){
-    fetch(ATT_LOG_CSV+'&_cb='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(csv=>{
+    Promise.all([fetch(ATT_LOG_CSV+'&_cb='+Date.now(),{cache:'no-store'}).then(r=>r.text()), oldBase()]).then(([csv,old])=>{
       if(token!==loadSeq) return;
-      students=frozenFromLog(csv)||clone(baseRoster); loaded=true; applyLog(csv); render();
+      const cur=baseRoster; if(old) baseRoster=old;
+      try{ students=frozenFromLog(csv)||clone(baseRoster); } finally { baseRoster=cur; }
+      loaded=true; applyLog(csv); render();
     }).catch(()=>{ if(token!==loadSeq) return; students=clone(baseRoster); loaded=true; render(); loadSaved(); });
   }
 
@@ -2599,9 +2615,16 @@ body.offAuthed #s-offering #offWho{display:flex;gap:8px;justify-content:flex-end
 (function(){
  var API="https://script.google.com/macros/s/AKfycbymI5fsnKgt1IrLIINhX73RfQNYGARjbbFrNbMdmPH58z9XAJvyWDSmYz748ILm4eh0/exec";
  var KEY="sgy_teacher_auth_v1";
- var TEACHERS=["장요한","최영세","조현태","최시혁","나선인","이윤아","황윤정","서예진","이다은","이은규","박션","강유석","홍윤기","최영미","김수진"];
+ /* 교사 명단(한 곳에서 관리, 접속 통계도 같이 씀) — 한국 시각 2026-12-29 0시부터 OUT 4명 제외·IN 2명 추가(전도사님 지시 12/21). 서버 authAllowed_()와 같은 기준 */
+ var T26=["장요한","최영세","조현태","최시혁","나선인","이윤아","황윤정","서예진","이다은","이은규","박션","강유석","홍윤기","최영미","김수진"], T27_OUT=["조현태","나선인","이다은","장요한"], T27_IN=["강민희","이다온"];
+ var Y27=window.__SGY_Y27||Date.UTC(2026,11,28,15);
+ var T27=T26.filter(function(n){ return T27_OUT.indexOf(n)<0; }).concat(T27_IN);
+ window.__sgyTeachers={ all:T26.concat(T27_IN), at:function(t){ return t>=Y27?T27:T26; },
+   between:function(a,b){ return b<=Y27?T26:a>=Y27?T27:T26.concat(T27_IN); } };   /* 기간 안에 하루라도 교사였던 사람 */
+ /* 새 교사의 로그인 시작은 서버가 정하므로, 앱은 모르는 이름과 사임한 교사만 거른다 */
+ function allowed(n){ return window.__sgyTeachers.all.indexOf(n)>=0 && !(Date.now()>=Y27 && T27_OUT.indexOf(n)>=0); }
  function post(payload){ return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).then(function(r){return r.text();}).then(function(t){ try{return JSON.parse(t);}catch(e){ return {ok:false,error:"neterr"}; } }).catch(function(){ return {ok:false,error:"neterr"}; }); }
- function getSess(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.name&&TEACHERS.indexOf(s.name)>=0) return s; }catch(e){} return null; }
+ function getSess(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.name&&allowed(s.name)) return s; }catch(e){} return null; }
  function setSess(name){ try{ localStorage.setItem(KEY, JSON.stringify({name:name, ts:Date.now()})); }catch(e){} }
  function clearSess(){ try{ localStorage.removeItem(KEY); }catch(e){} }
 
@@ -2693,7 +2716,11 @@ body.offAuthed #s-offering #offWho{display:flex;gap:8px;justify-content:flex-end
    pm.addEventListener("click", function(e){ if(e.target===pm) closePw(); });
  }
 
- function boot(){ mount(); wire(); var s=getSess(); if(s){ hideGate(s.name); } else { showGate(); } }
+ /* 앱을 켜 둔 채 해가 바뀌어도 사임한 교사는 로그인 화면으로 */
+ function recheck(){ if(localName() && !getSess()){ clearSess(); closePw(); showGate(); } }
+ function localName(){ try{ return (JSON.parse(localStorage.getItem(KEY)||"null")||{}).name||""; }catch(e){ return ""; } }
+ function boot(){ mount(); wire(); var s=getSess(); if(s){ hideGate(s.name); } else { clearSess(); showGate(); }
+   setInterval(recheck,30000); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") recheck(); }); }
  if(document.readyState!=="loading") boot(); else document.addEventListener("DOMContentLoaded", boot);
 })();
 </script>
@@ -4179,7 +4206,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
 (function(){
  var API="https://script.google.com/macros/s/AKfycbynttLT1S2F3OjVW345W3NUijszhXpnUmeTfZObxb6W3I4wxUmqrj5HgPK5gFqAiri5/exec";
  var ADMIN="강유석", TK="sgy_trk_v1", GAP=30*60000;
- var TEACHERS=["장요한","최영세","조현태","최시혁","나선인","이윤아","황윤정","서예진","이다은","이은규","박션","강유석","홍윤기","최영미","김수진"];
+ var TS=window.__sgyTeachers;   /* 교사 명단은 enh_v28에서 */
  var LOCAL=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
  function me(){ try{ var a=JSON.parse(localStorage.getItem("sgy_teacher_auth_v1")||"null"); return (a&&a.name)||""; }catch(e){ return ""; } }
  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -4234,7 +4261,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
  var rows=null, seen={}, loading=false, failed=false, per="t", sortBy="c", openU=null, app="접속기록", seq=0;   /* seen: 서버가 적은 마지막 접속(이름→ms) */   /* app: 접속기록(교사앱) | 학생앱 */
  function stu(){ return app==="학생앱"; }
  function devId(u){ return /^d[a-z0-9]{8,20}$/.test(u); }
- var COL=["#f59e0b","#ef4444","#10b981","#3b82f6","#8b5cf6","#ec4899","#14b8a6","#f97316","#6366f1","#84cc16","#06b6d4","#a855f7","#e11d48","#0ea5e9","#64748b"];
+ var COL=["#f59e0b","#ef4444","#10b981","#3b82f6","#8b5cf6","#ec4899","#14b8a6","#f97316","#6366f1","#84cc16","#06b6d4","#a855f7","#e11d48","#0ea5e9","#64748b","#0d9488","#c026d3"];
  var WD=["일","월","화","수","목","금","토"];
  function d0(t){ var d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); }
  function hm(sec){ var m=Math.round(sec/60); return m>=60?Math.floor(m/60)+"시간 "+(m%60)+"분":m+"분"; }
@@ -4287,7 +4314,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
    var inA={}; A.S.forEach(function(s){ inA[s.u]=1; });
    var stale=Object.keys(seen||{}).filter(function(n){ return seen[n]>=R.a && seen[n]<R.b && !inA[n]; }).sort(function(x,y){ return seen[y]-seen[x]; });
    var uCnt=A.users+stale.length;
-   h+='<div class="kpis"><div class="kpi"><div class="l">'+(stu()?'접속 학생·기기':'접속 교사')+'</div><div class="v">'+uCnt+'<small>'+(stu()?'명':'/'+TEACHERS.length+'명')+'</small></div>'+delta(uCnt,P&&P.users,"명")+'</div>'+
+   h+='<div class="kpis"><div class="kpi"><div class="l">'+(stu()?'접속 학생·기기':'접속 교사')+'</div><div class="v">'+uCnt+'<small>'+(stu()?'명':'/'+TS.between(Math.max(R.a,Date.now()-183*864e5),R.b).length+'명')+'</small></div>'+delta(uCnt,P&&P.users,"명")+'</div>'+
      '<div class="kpi"><div class="l">총 접속</div><div class="v">'+A.n+'<small>회</small></div>'+delta(A.n,P&&P.n,"%")+'</div>'+
      '<div class="kpi"><div class="l">평균 체류</div><div class="v">'+Math.floor(A.avg/60)+'<small>분</small> '+Math.round(A.avg%60)+'<small>초</small></div>'+delta(A.avg,P&&(P.n?P.avg:null),"s")+'</div></div>';
    /* 최근 2주 일별 */
@@ -4306,7 +4333,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
    h+='<div class="h"><i class="ti ti-users"></i>'+(stu()?'학생·기기별':'교사별')+'<div class="sort">'+[["c","접속순"],["t","체류순"],["r","최근순"]].map(function(p){ return '<span data-a="sort" data-v="'+p[0]+'" class="'+(sortBy===p[0]?"on":"")+'">'+p[1]+'</span>'; }).join("")+'</div></div><div class="card">';
    if(!TL.length) h+='<div class="empty">이 기간에는 기록이 없어요</div>';
    TL.forEach(function(x){
-     var ci=TEACHERS.indexOf(x.u), open=openU===x.u;
+     var ci=TS.all.indexOf(x.u), open=openU===x.u;
      h+='<div class="tr'+(open?' open':'')+'" data-a="t" data-v="'+esc(x.u)+'"><div class="tTop"><div class="av" style="background:'+(devId(x.u)?'#a1a1aa':COL[(ci<0?0:ci)%COL.length])+'">'+esc(devId(x.u)?'기기':x.u.slice(-2))+'</div>'+
        '<div class="tN"><b>'+esc(devId(x.u)?'로그인 안 한 기기 ·'+x.u.slice(-4):x.u)+'</b><span>'+when(x.last)+'</span></div><div class="tS"><b>'+x.c+'회</b><span>'+hm(x.sec)+'</span></div></div>'+
        '<div class="mini"><i style="width:'+Math.round((sortBy==="c"?x.c:x.sec)/mxS*100)+'%"></i></div>';
@@ -4337,7 +4364,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
    /* 3일 이상 미접속(전체 기록 기준, 10/29 2주→3일) */
    var lastBy={}; all.forEach(function(s){ lastBy[s.u]=Math.max(lastBy[s.u]||0,s.e); });
    Object.keys(seen||{}).forEach(function(n){ lastBy[n]=Math.max(lastBy[n]||0,seen[n]); });   /* 서버 기록도 합쳐서 미접속 판단 */
-   var cut=Date.now()-3*864e5, idle=TEACHERS.filter(function(n){ return !(lastBy[n]>=cut); });
+   var cut=Date.now()-3*864e5, idle=TS.at(Date.now()).filter(function(n){ return !(lastBy[n]>=cut); });
    if(!stu()) h+='<div class="h"><i class="ti ti-user-off"></i>3일 이상 미접속<span class="r">마지막 접속</span></div><div class="card '+(idle.length?'idle':'')+'">'+
      (idle.length?idle.map(function(n){ return '<span>'+esc(n)+'<em>'+(lastBy[n]?md(lastBy[n]):'기록 없음')+'</em></span>'; }).join(""):'<div class="empty">모든 교사가 3일 안에 접속했어요</div>')+'</div>';
    h+='<div class="foot"><i class="ti ti-info-circle"></i><span>앱이 화면에 떠 있던 시간만 체류로 셉니다. 30분 넘게 쉬었다 들어오면 새 접속으로 셉니다. 기록은 '+(stu()?'10/21':'10/15')+'부터 쌓이며,'+(stu()?' 학생앱은 다니엘기도회에 로그인한 학생만 이름으로, 나머지는 기기 번호로 남습니다.':'')+' 6개월이 지나면 자동으로 지워집니다.</span></div></div>';
@@ -5686,7 +5713,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   }
   /* 학사일정 검색(V51): 일정명·학교명·학생 이름. 띄어쓰기 무시, 위 칩·학교 선택 그대로 적용 */
   function norm(v){ return String(v||'').replace(/\s+/g,'').toLowerCase(); }
-  function gradeOk(e,s,g){ var eg=String(e.g||'').replace(/[^1-3]/g,''); if(!eg) return true; return !!g && g.charAt(0)===s.lv && eg.indexOf(g.charAt(1))>=0; }
+  function gradeOk(e,s,g){ if(typeof window.__calGradeAt==='function') g=window.__calGradeAt(g,e.d); var eg=String(e.g||'').replace(/[^1-3]/g,''); if(!eg) return true; return !!g && g.charAt(0)===s.lv && eg.indexOf(g.charAt(1))>=0; }
   function searchHits(){
     var q=norm(st.q), map={}, arr=[];
     var studs=(typeof window.__calStudents==='function' && window.__calStudents()) || null;
@@ -5837,13 +5864,18 @@ nav{grid-template-columns:repeat(4,1fr)!important}
       if(w && w.classList.contains('on') && window.__calMount) window.__calMount(document.getElementById('calRoot'));
     }).catch(function(){ loading=null; failed=Date.now(); });
   }
+  /* 출석부는 12/29에 진급하지만 학교 학년은 3월에 바뀜 → 2027-02-28까지의 학교 일정은 한 학년 아래로 맞춤(새 중1=초6은 없음) */
+  var PREV={'중2':'중1','중3':'중2','고1':'중3','고2':'고1','고3':'고2'};
+  function gradeAt(g,d){ if(!g) return g; if(Date.now()<(window.__SGY_Y27||0)+18e5 || String(d)>='20270301') return g; return PREV[g]||''; }
+  window.__calGradeAt=gradeAt;
   function namesFor(it){
     var list=(bySch && bySch[it.s.id])||[];
     var g=String(it.e.g||'').replace(/[^1-3]/g,'');
     return list.filter(function(x){
       if(!g) return true;
-      if(!x.g) return false;
-      return x.g.charAt(0)===it.s.lv && g.indexOf(x.g.charAt(1))>=0;
+      var xg=gradeAt(x.g,it.e.d);
+      if(!xg) return false;
+      return xg.charAt(0)===it.s.lv && g.indexOf(xg.charAt(1))>=0;
     }).map(function(x){ return x.n; });
   }
   window.__calStudents=function(){ if(!bySch){ loadNames(); return null; } var o=[]; Object.keys(bySch).forEach(function(sc){ bySch[sc].forEach(function(x){ o.push({n:x.n,sch:sc,g:x.g}); }); }); return o; };
