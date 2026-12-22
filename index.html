@@ -652,10 +652,14 @@
 </div>
 
 <script>
+// ── 저작권 연도: 2026은 최초 공개 연도라 고정, 2027년부터 '2026–2027'처럼 자동 표기 ──
+function copyYears(){ var y=new Date().getFullYear(); return y>2026?'2026–'+y:'2026'; }
+document.querySelectorAll('.copyr').forEach(function(el){ var t=el.firstChild; if(t&&t.nodeType===3) t.nodeValue=t.nodeValue.replace('© 2026 ','© '+copyYears()+' '); });
+
 // ── 저작권 콘솔 경고 ─────────────────────────────
 try{
   console.log('%c송탄영광교회 중고등부 교사용 앱', 'font-size:20px;font-weight:800;color:#e8590c');
-  console.log('%cCopyright (c) 2026 visionspeaker. All rights reserved.', 'font-size:12px;color:#888');
+  console.log('%cCopyright (c) '+copyYears()+' visionspeaker. All rights reserved.', 'font-size:12px;color:#888');
   console.log('%c⚠ 무단 복제·배포·전송·전시 및 2차적저작물 작성 금지\n본 저작물의 모든 권리는 visionspeaker에게 귀속됩니다.\n무단 이용 시 저작권법에 따라 민·형사상 책임을 질 수 있습니다.', 'font-size:12px;font-weight:700;color:#d92d20');
 }catch(e){}
 
