@@ -5532,7 +5532,8 @@ nav{grid-template-columns:repeat(4,1fr)!important}
 <script>
 /* cal1216 v2: 학교별 학사일정 캘린더 (월~금 5칸, 순수 JS, 외부 라이브러리 없음) */
 (function(){
-  var DATA_URL='calendar.json';
+  /* 학생앱(sgy)의 학사일정 파일을 함께 씀. 못 읽으면(6초 초과·형식 이상 포함) 이 저장소의 calendar.json */
+  var DATA_URLS=['../sgy/calendar.json','calendar.json'];
   var DOW=['일','월','화','수','목','금','토'];
   var WD=['월','화','수','목','금'];
   var CATS=[['grad','졸업·종업식'],['vac','방학'],['adm','입학·OT·예비소집'],['hol','공휴일'],['etc','기타 일정']];
@@ -5547,10 +5548,19 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   function toD(s){return new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8));}
   function fromD(x){return ymd(x.getFullYear(),x.getMonth(),x.getDate());}
   function addD(s,n){var x=toD(s); x.setDate(x.getDate()+n); return fromD(x);}
+  function getData(u){
+    return new Promise(function(ok,no){
+      var t=setTimeout(function(){ no(new Error('timeout')); },6000);
+      fetch(u,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+        if(!j || !Array.isArray(j.schools) || !j.schools.length || !Array.isArray(j.events) || !j.events.length) throw 0;
+        clearTimeout(t); ok(j);
+      }).catch(function(e){ clearTimeout(t); no(e); });
+    });
+  }
   function load(){
     if(data) return Promise.resolve(data);
     if(loading) return loading;
-    loading=fetch(DATA_URL+'?v=261216',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+    loading=getData(DATA_URLS[0]).catch(function(){ return getData(DATA_URLS[1]); }).then(function(j){
       data=j; (j.schools||[]).forEach(function(s,i){ schools[s.id]=s; order[s.id]=i; }); return j;
     }).catch(function(e){ loading=null; throw e; });
     return loading;
