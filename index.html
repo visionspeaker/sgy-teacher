@@ -3136,7 +3136,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   {h:"학사일정 검색", bd:"신규",cls:"bdN", v:"V51", d:"2026/12/21",
    secs:[["[신규]","- 학사일정 화면 위 검색창에서 일정 이름·학교 이름·학생 이름으로 찾을 수 있어요<br>- 학생 이름으로 찾으면 그 학생 학교의 일정이 날짜순으로 나와요<br>- 검색 결과를 누르면 그날 달력과 상세로 바로 이동해요"]]},
   {h:"중고등부 회칙 개정안", bd:"신규",cls:"bdN", v:"V50", d:"2026/12/02",
-   secs:[["[신규]","- 홈에서 중고등부 회칙 개정안을 볼 수 있습니다<br>- 12월 13일 임시총회에서 의결할 개정안의 바뀐 조항을 앱 안에서 비교해 볼 수 있습니다<br>- 회칙 전문과 대비표 PDF를 받을 수 있습니다"]]},
+   secs:[["[신규]","- 홈에서 중고등부 회칙 개정안을 볼 수 있습니다<br>- 12월 13일 임시총회에서 의결할 개정안의 바뀐 조항을 앱 안에서 비교해 볼 수 있습니다<br>- 회칙 전문과 대비표 PDF를 받을 수 있습니다"],["[개선]","- 회칙 개정 화면에서 당회 승인서를 바로 볼 수 있고, 누르면 크게 볼 수 있습니다"]]},
   {h:"당겨서 새로고침", bd:"신규",cls:"bdN", v:"V49", d:"2026/11/23",
    secs:[["[신규]","- 화면 맨 위에서 아래로 당겼다 놓으면 앱이 최신 화면으로 새로고침돼요"],["[개선]","- 새 업데이트가 올라오면 앱을 다시 열 때 자동으로 최신 화면이 떠요<br>- 날짜가 바뀐 뒤 처음 앱을 열면 자동으로 새로고침돼요(로그인·저장된 내용은 그대로)"]]},
   {h:"2026 다니엘기도회 참여 현황", bd:"신규",cls:"bdN", v:"V48", d:"2026/10/21",
@@ -4838,6 +4838,11 @@ nav{grid-template-columns:repeat(4,1fr)!important}
 #rule66 a.hkPdf .nm{font-size:14.5px;font-weight:600;color:var(--tx)}
 #rule66 a.hkPdf .ds{font-size:11.5px;color:var(--tx3);margin-top:2px}
 #rule66 a.hkPdf .ar{margin-left:auto;font-size:18px;color:var(--tx3);flex:none}
+#rule66 a.hkOk{display:block;padding:12px;margin-top:12px}
+#rule66 .hkOkH{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:var(--tx);margin:2px 3px 10px}
+#rule66 .hkOkH i{color:#1f7a4a;font-size:18px}
+#rule66 .hkOkH span{margin-left:auto;font-size:12px;font-weight:600;color:var(--tx3)}
+#rule66 .hkOk img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}
 #rule66 .hkHint{font-size:12px;color:var(--tx3);margin:14px 4px 0;line-height:1.55}
 #rulePdf66{display:none;position:fixed;inset:0;z-index:40;background:#2b2018;flex-direction:column}
 #rulePdf66.on{display:flex}
@@ -5237,6 +5242,12 @@ nav{grid-template-columns:repeat(4,1fr)!important}
       "title": "신구 조문 대비표",
       "ds": "바뀐 조항만 모아 본 자료",
       "href": "hoechik/중고등부_회칙_신구조문대비표_261213.pdf?v=261214"
+    },
+    {
+      "title": "당회 승인서",
+      "href": "hoechik/중고등부_회칙_2차개정_당회승인서.jpg?v=261225",
+      "pages": ["hoechik/중고등부_회칙_2차개정_당회승인서.jpg?v=261225"],
+      "inline": true
     }
   ],
   "notes": [
@@ -5325,6 +5336,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   }
   function pdfHTML(){
     return (HOECHIK.pdfs||[]).map(function(p,i){
+      if(p.inline) return "";   /* 화면 위쪽에 따로 보여 주는 문서(당회 승인서) */
       return '<a class="hkPdf" href="'+esc(p.href)+'" data-pdf="'+i+'" target="_blank" rel="noopener">'+
         '<div class="ci"><i class="ti ti-file-type-pdf"></i></div>'+
         '<div style="flex:1;min-width:0"><div class="nm">'+esc(p.title)+'</div><div class="ds">'+esc(p.ds)+"</div></div>"+
@@ -5340,6 +5352,9 @@ nav{grid-template-columns:repeat(4,1fr)!important}
     '<div class="hkT">12월 13일 임시총회에서 가결된 개정안</div>'+
     '<div class="hkS">12월 20일 당회 승인을 받아 12월 27일부터 시행할 예정이에요</div>'+
     '<div class="hkD" id="hkDday"></div></div>'+
+    '<a class="hkPdf hkOk" href="hoechik/중고등부_회칙_2차개정_당회승인서.jpg?v=261225" data-pdf="2" target="_blank" rel="noopener">'+
+    '<div class="hkOkH"><i class="ti ti-certificate"></i>당회 승인서<span>누르면 크게 보기</span></div>'+
+    '<img src="hoechik/중고등부_회칙_2차개정_당회승인서.jpg?v=261225" alt="중고등부 회칙 2차 개정 당회 승인서" width="1179" height="1685" loading="lazy"></a>'+
     '<div class="hkSum"><div class="hkSumT">한눈에 보기</div><ol class="hkSumL" id="hkSummary"></ol></div>'+
     '<div class="hkSec">학생에게 해당하는 조항</div><div id="hkFeatured"></div>'+
     '<div class="hkSec">전체 조항</div><div id="hkAll"></div>'+
