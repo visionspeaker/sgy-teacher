@@ -602,7 +602,7 @@
       <div class="planZoomHint"><i class="ti ti-zoom-in"></i><span>두 손가락으로 벌려 확대해서 보세요</span></div>
       <div class="planCard">
         <div class="planPg">2026년 12월 ~ 2027년 3월</div>
-        <img class="planImg" src="plan-2027q1.jpg" alt="연간계획 2026년 12월~2027년 3월" width="2526" height="1710" style="height:auto" loading="lazy">
+        <img class="planImg" src="plan-2027q1.jpg?v=261225" alt="연간계획 2026년 12월~2027년 3월" width="2526" height="1710" style="height:auto" loading="lazy">
       </div>
       <div class="copyr">© 2026 visionspeaker. All rights reserved.<br>무단 복제·배포 금지</div>
     </section>
@@ -3136,7 +3136,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   {h:"학사일정 검색", bd:"신규",cls:"bdN", v:"V51", d:"2026/12/21",
    secs:[["[신규]","- 학사일정 화면 위 검색창에서 일정 이름·학교 이름·학생 이름으로 찾을 수 있어요<br>- 학생 이름으로 찾으면 그 학생 학교의 일정이 날짜순으로 나와요<br>- 검색 결과를 누르면 그날 달력과 상세로 바로 이동해요"]]},
   {h:"중고등부 회칙 개정안", bd:"신규",cls:"bdN", v:"V50", d:"2026/12/02",
-   secs:[["[신규]","- 홈에서 중고등부 회칙 개정안을 볼 수 있습니다<br>- 12월 13일 임시총회에서 의결할 개정안의 바뀐 조항을 앱 안에서 비교해 볼 수 있습니다<br>- 회칙 전문과 대비표 PDF를 받을 수 있습니다"],["[개선]","- 회칙 개정 화면에서 당회 승인서를 바로 볼 수 있고, 누르면 크게 볼 수 있습니다"]]},
+   secs:[["[신규]","- 홈에서 중고등부 회칙 개정안을 볼 수 있습니다<br>- 12월 13일 임시총회에서 의결할 개정안의 바뀐 조항을 앱 안에서 비교해 볼 수 있습니다<br>- 회칙 전문과 대비표 PDF를 받을 수 있습니다"],["[개선]","- 회칙 개정 화면에서 당회 승인서를 바로 볼 수 있고, 누르면 크게 볼 수 있습니다"],["[수정]","- 회칙 문서에서 「원본」을 누르면 앱으로 돌아올 수 없던 문제를 고치고, 「저장」 버튼으로 바꿨습니다"]]},
   {h:"당겨서 새로고침", bd:"신규",cls:"bdN", v:"V49", d:"2026/11/23",
    secs:[["[신규]","- 화면 맨 위에서 아래로 당겼다 놓으면 앱이 최신 화면으로 새로고침돼요"],["[개선]","- 새 업데이트가 올라오면 앱을 다시 열 때 자동으로 최신 화면이 떠요<br>- 날짜가 바뀐 뒤 처음 앱을 열면 자동으로 새로고침돼요(로그인·저장된 내용은 그대로)"]]},
   {h:"2026 다니엘기도회 참여 현황", bd:"신규",cls:"bdN", v:"V48", d:"2026/10/21",
@@ -5259,6 +5259,11 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   function me(){ try{ var a=JSON.parse(localStorage.getItem("sgy_teacher_auth_v1")||"null"); return (a&&a.name)||""; }catch(e){ return ""; } }
   function canOpen(){ return !!me() || window.__sgyRulePreview===true; }
 
+  /* 2026-12-27 0시(한국)부터 「시행 예정」 문구를 「시행되고 있어요」로. 켜 둔 앱은 화면에 다시 들어가거나 앱을 다시 볼 때 바뀜 */
+  function inForce(t){ return Date.now()<Date.UTC(2026,11,26,15) ? t : String(t).replace("12월 27일부터 시행할 예정이에요","12월 27일부터 시행되고 있어요").replace("12월 27일 시행 예정","12월 27일 시행"); }
+  function effHTML(t){ return '<span data-eff="'+esc(t)+'">'+esc(inForce(t))+"</span>"; }
+  function updateEff(){ document.querySelectorAll("[data-eff]").forEach(function(e){ var t=inForce(e.getAttribute("data-eff")); if(e.textContent!==t) e.textContent=t; }); }
+  document.addEventListener("visibilitychange",function(){ if(!document.hidden) updateEff(); });
   function ddayLabel(){
     var p=(HOECHIK.meet||"2026-12-13").split("-");
     var meet=new Date(+p[0], +p[1]-1, +p[2]);
@@ -5350,7 +5355,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   wrap.innerHTML='<div class="hkIn"><div class="hkBack" data-a="close"><i class="ti ti-arrow-left"></i>홈으로</div>'+
     '<div class="hkHero"><div class="hkK">2차 개정</div>'+
     '<div class="hkT">12월 13일 임시총회에서 가결된 개정안</div>'+
-    '<div class="hkS">12월 20일 당회 승인을 받아 12월 27일부터 시행할 예정이에요</div>'+
+    '<div class="hkS">'+effHTML("12월 20일 당회 승인을 받아 12월 27일부터 시행할 예정이에요")+'</div>'+
     '<div class="hkD" id="hkDday"></div></div>'+
     '<a class="hkPdf hkOk" href="hoechik/중고등부_회칙_2차개정_당회승인서.jpg?v=261225" data-pdf="2" target="_blank" rel="noopener">'+
     '<div class="hkOkH"><i class="ti ti-certificate"></i>당회 승인서<span>누르면 크게 보기</span></div>'+
@@ -5363,6 +5368,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
 
   var drawn=false;
   function updateDday(){
+    updateEff();
     var lab=ddayLabel();
     var b=document.getElementById("homeRuleBadge"); if(b) b.textContent=lab;
     var d=document.getElementById("hkDday"); if(d) d.textContent=lab;
@@ -5371,7 +5377,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
     updateDday();
     if(drawn) return;
     var sum=document.getElementById("hkSummary");
-    if(sum){ var HK_SR=["제12조 제1항, 제13조 제1항","제13조 제5항","제13조 제4항","제13조 제2항","제5조의2 제2항","부칙(2차 개정일), 제16조"]; sum.innerHTML=(HOECHIK.summary||[]).map(function(s,i){ return "<li>"+(HK_SR[i]?'<b style="display:block;font-size:12px;font-weight:800;color:var(--tx2);margin-bottom:2px">'+esc(HK_SR[i])+"</b>":"")+esc(s)+"</li>"; }).join(""); }
+    if(sum){ var HK_SR=["제12조 제1항, 제13조 제1항","제13조 제5항","제13조 제4항","제13조 제2항","제5조의2 제2항","부칙(2차 개정일), 제16조"]; sum.innerHTML=(HOECHIK.summary||[]).map(function(s,i){ return "<li>"+(HK_SR[i]?'<b style="display:block;font-size:12px;font-weight:800;color:var(--tx2);margin-bottom:2px">'+esc(HK_SR[i])+"</b>":"")+effHTML(s)+"</li>"; }).join(""); }
     var feat=document.getElementById("hkFeatured"); if(feat) feat.innerHTML=featuredHTML();
     var all=document.getElementById("hkAll"); if(all) all.innerHTML=allHTML();
     var pdfs=document.getElementById("hkPdfs"); if(pdfs) pdfs.innerHTML=pdfHTML();
@@ -5385,9 +5391,37 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   pdfWrap.innerHTML='<div class="hkPdfBar"><button type="button" class="hkPdfBack" data-a="pdf-close"><i class="ti ti-arrow-left"></i>뒤로</button>'+
     '<div class="hkPdfTit" id="hkPdfTit"></div>'+
     '<button type="button" class="hkPdfAct" data-a="pdf-zoom" id="hkPdfZoom">확대</button>'+
-    '<a class="hkPdfAct" id="hkPdfOpen" href="#" target="_blank" rel="noopener">원본</a></div>'+
+    '<button type="button" class="hkPdfAct" data-a="pdf-save" id="hkPdfSave">저장</button></div>'+
     '<div class="hkPdfPages" id="hkPdfPages"></div>';
   var pdfOpen=false, pdfIdx=-1, pdfZoom=false;
+
+  /* 원본 파일로 바로 이동하면 설치한 앱에서는 앱 창이 파일로 바뀌어 돌아올 버튼이 없다(12/25).
+     그래서 이동하지 않고, 파일을 미리 받아 두었다가 휴대폰은 공유 창, PC는 내려받기로 저장한다. */
+  var saveHref='', saveFile=null;
+  function saveLabel(t){ var b=document.getElementById('hkPdfSave'); if(b) b.textContent=t; }
+  function prepSave(href){
+    saveHref=href||''; saveFile=null; saveLabel('준비 중');
+    var want=saveHref;
+    return fetch(want).then(function(r){ if(!r.ok) throw new Error(r.status); return r.blob(); }).then(function(bl){
+      if(want!==saveHref) return;
+      var nm=decodeURIComponent(want.replace(/\?.*$/,'').split('/').pop());
+      saveFile=new File([bl],nm,{type:/\.pdf$/i.test(nm)?'application/pdf':'image/jpeg'});
+      saveLabel('저장');
+    }).catch(function(){ if(want===saveHref) saveLabel('다시 받기'); });
+  }
+  function downloadFile(f){
+    var u=URL.createObjectURL(f), a=document.createElement('a');
+    a.href=u; a.download=f.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(u); },60000);
+  }
+  function savePdf(){
+    var f=saveFile;
+    if(!f){ if(document.getElementById('hkPdfSave').textContent==='다시 받기') prepSave(saveHref); return; }
+    var touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches, can=false;
+    try{ can=touch&&!!navigator.share&&!!navigator.canShare&&navigator.canShare({files:[f]}); }catch(e){}
+    if(!can){ downloadFile(f); return; }
+    navigator.share({files:[f]}).catch(function(e){ if(!e||(e.name!=='AbortError'&&e.name!=='InvalidStateError')) downloadFile(f); });
+  }
 
   function showRule(){
     if(!wrap.parentNode) return;
@@ -5414,7 +5448,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
     var p=(HOECHIK.pdfs||[])[i]; if(!p) return;
     pdfIdx=i;
     var tit=document.getElementById("hkPdfTit"); if(tit) tit.textContent=p.title||"전문 보기";
-    var a=document.getElementById("hkPdfOpen"); if(a) a.href=p.href||"#";
+    prepSave(p.href);
     var box=document.getElementById("hkPdfPages");
     if(box){
       box.innerHTML=pdfPages(p).map(function(src,j){
@@ -5484,7 +5518,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
       ar.id="sgyRuleAr"; ar.className="arItem"; ar.href="#rule";
       ar.innerHTML='<div class="ci" style="background:#f4d9d6;color:#b42318"><i class="ti ti-book-2"></i></div>'+
         '<div class="ct"><div class="t1">중고등부 회칙 2차 개정</div>'+
-        '<div class="t2">12월 13일 임시총회 가결 · 12월 27일 시행 예정</div></div>';
+        '<div class="t2">'+effHTML("12월 13일 임시총회 가결 · 12월 27일 시행 예정")+'</div></div>';
       /* 지금은 홈 카드만 노출. 나중에 SHOW_HOME=false로 바꾸고 이 카드를 보이게 한다. */
       list.insertBefore(ar, list.firstChild);
     }
@@ -5499,6 +5533,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
     var b=e.target.closest && e.target.closest("[data-a]"); if(!b) return;
     var a=b.getAttribute("data-a");
     if(a==="pdf-close"){ e.preventDefault(); closePdf(); }
+    if(a==="pdf-save"){ e.preventDefault(); savePdf(); return; }
     if(a==="pdf-zoom"){ e.preventDefault(); pdfZoom=!pdfZoom; var box=document.getElementById("hkPdfPages"); if(box) box.classList.toggle("zoom", pdfZoom); var zb=document.getElementById("hkPdfZoom"); if(zb) zb.textContent=pdfZoom?"맞춤":"확대"; }
   });
   document.addEventListener("click",function(e){
