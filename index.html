@@ -920,6 +920,9 @@ window.__SGY_Y27=Date.UTC(2026,11,28,15);
   let saved={}; // 반별 저장 여부
   const SUB26={ '중1':'최영세', '중2남':'최시혁' }, SUB27={ '중1':'강민희', '중2':'최영세', '중3남':'이다온' }; // 반별 부담임(2026 / 2027)
   const isNew=()=> Date.now()>=window.__SGY_Y27 && curDate && curDate.getTime()>=window.__SGY_Y27;   // 전환 뒤 + 2027 주일
+  /* 2027 반 편성 확정 전(전도사님 지시 12/28): 2027 주일의 학년 반 담임은 '미정', 부담임은 숨김. 확정되면 false로 */
+  const TEACH_TBD=true;
+  const tbd=(cls)=> TEACH_TBD && isNew() && /^[중고]\d/.test(cls);
   const SUBTEACH=new Proxy({},{ get:(o,k)=> (isNew()?SUB27:SUB26)[k] });
   const toast=(m)=>{ try{ if(typeof showToast==='function') showToast(m); }catch(e){} };
   const isReg=(s)=> s.cls!=='새친구';   // 재적(장결은 명단에서 제외됨)
@@ -957,9 +960,9 @@ window.__SGY_Y27=Date.UTC(2026,11,28,15);
     students.forEach((s,i)=>{ (groups[s.cls]=groups[s.cls]||[]).push(i); });
     let h=(readonly?'<div class="roBar"><i class="ti ti-lock"></i>지난 기록 · 읽기 전용</div>':'')+'<div id="attStrip">'+stripHTML()+'</div>';
     order.forEach(cls=>{
-      const idxs=groups[cls], teacher=students[idxs[0]].teacher, gc=gcol(students[idxs[0]]);
+      const idxs=groups[cls], teacher=tbd(cls)?'미정':students[idxs[0]].teacher, gc=gcol(students[idxs[0]]);
       const presN=idxs.filter(i=>students[i].present).length;
-      const total=idxs.length, pct=total?Math.round(presN/total*100):0, sub=SUBTEACH[cls]||'';
+      const total=idxs.length, pct=total?Math.round(presN/total*100):0, sub=tbd(cls)?'':(SUBTEACH[cls]||'');
       h+='<div class="attGrp"><span class="agL" style="color:'+gc[3]+'">'+esc(cls)+(teacher?' · 담임 '+esc(teacher):'')+(sub?' · 부담임 '+esc(sub):'')+' <span>('+presN+'/'+total+') '+pct+'%</span></span>'+
          (readonly?'':'<button class="attSaveCls" data-cls="'+escA(cls)+'"><i class="ti ti-device-floppy"></i>'+esc(cls)+' 저장</button>')+'</div>';
       h+='<div class="attGrid">';
@@ -3079,8 +3082,8 @@ nav{grid-template-columns:repeat(4,1fr)!important}
    for(var i=0;i<els.length;i++){
      var a=els[i];
      if(a.getAttribute("data-sms36")==="1" && a.querySelector(".smsT36")) continue;
-     if(!/담임\s[가-힣]/.test(a.textContent)) continue;
-     a.innerHTML=a.innerHTML.replace(/(담임\s)([가-힣]{2,4})/g,'$1<a class="smsT36" data-nm="$2"><i class="ti ti-message-2"></i>$2</a>');
+     if(!/담임\s(?!미정)[가-힣]/.test(a.textContent)) continue;
+     a.innerHTML=a.innerHTML.replace(/(담임\s)(?!미정)([가-힣]{2,4})/g,'$1<a class="smsT36" data-nm="$2"><i class="ti ti-message-2"></i>$2</a>');
      a.setAttribute("data-sms36","1");
    }
  }
