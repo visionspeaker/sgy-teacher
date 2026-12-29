@@ -3558,8 +3558,8 @@ nav{grid-template-columns:repeat(4,1fr)!important}
  function split(s){ return String(s||"").split(",").map(function(x){return x.trim();}).filter(Boolean); }
  function fmtWhen(s){ var m=String(s||"").match(/(\d{1,2})\.\s*(\d{1,2})\s*(오전|오후)?\s*(\d{1,2}):(\d{2})/); if(!m) return String(s||"").trim(); return m[1]+"/"+m[2]+(m[3]?" "+m[3]:"")+" "+m[4]+":"+m[5]; }
 
- /* 10/10부터 홈 상단 노출(신청은 10/11~11/29). 11/30 사용자 지시: 신청 마감 뒤에도 교사 논의용으로 12/31 23:59까지 홈 상단 유지(아카이브 카드는 숨김), 그 뒤 아카이브 */
- function live(){ var n=new Date(); return n<new Date(2027,0,1,0,0,0); }
+ /* 10/10부터 홈 상단 노출(신청은 10/11~11/29). 12/30 전도사님 지시로 홈에서 내리고 아카이브에만 표시 */
+ function live(){ return false; }
  function ensureHome(){
    var ex=document.getElementById("sgyMinHome");
    if(!live()){ if(ex) ex.remove(); return; }
@@ -4895,11 +4895,11 @@ nav{grid-template-columns:repeat(4,1fr)!important}
 /* enh_v66: 중고등부 회칙 개정안
    조문·요약·「왜 바뀌나요?」는 아래 HOECHIK 한곳에만 있다.
    「왜 바뀌나요?」는 2026-12-02 전도사님 확정. 7개 조항에만 있고, why가 비어 있으면 화면에 표시하지 않는다.
-   자동 종료 날짜는 없다. 나중에 아카이브로 옮길 때는 SHOW_HOME을 false로 바꾼다.
+   12/30부터 아카이브에만 있음(SHOW_HOME=false).
    딥링크 #rule. 로그인 뒤에 열리고, 새로고침해도 해시가 있으면 그 화면을 유지한다.
    로그인·비밀번호 로직은 건드리지 않는다. 서버 변경 없음. */
 (function(){
-  var SHOW_HOME = true; /* 나중에 아카이브로 옮길 때 false */
+  var SHOW_HOME = false; /* 나중에 아카이브로 옮길 때 false */
   var HOECHIK = {
   "meet": "2026-12-13",
   "start": "2026-12-27",
@@ -5557,7 +5557,7 @@ nav{grid-template-columns:repeat(4,1fr)!important}
       ar.innerHTML='<div class="ci" style="background:#f4d9d6;color:#b42318"><i class="ti ti-book-2"></i></div>'+
         '<div class="ct"><div class="t1">중고등부 회칙 2차 개정</div>'+
         '<div class="t2">'+effHTML("12월 13일 임시총회 가결 · 12월 27일 시행 예정")+'</div></div>';
-      /* 지금은 홈 카드만 노출. 나중에 SHOW_HOME=false로 바꾸고 이 카드를 보이게 한다. */
+      /* 12/30 전도사님 지시로 홈에서 내리고 이 카드만 보임(SHOW_HOME=false) */
       list.insertBefore(ar, list.firstChild);
     }
     ar.style.display = SHOW_HOME ? "none" : "flex";
