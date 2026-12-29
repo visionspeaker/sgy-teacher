@@ -449,7 +449,7 @@
       onerror="this.style.display='none';document.getElementById('logoFb').style.display='flex'">
     <div class="logoFb" id="logoFb"><i class="ti ti-school"></i></div>
     <div><h1>송탄영광교회 중고등부 교사</h1><p>교사 전용 앱 · TEACHERS</p></div>
-    <span class="badge">V52</span>
+    <span class="badge">V53</span>
   </header>
 
   <main id="main">
@@ -2173,19 +2173,28 @@ body.offAuthed #s-offering #offWho{display:flex;gap:8px;justify-content:flex-end
 .sgyBadge{background:#fdeee4;color:#c2410c;font-size:10.5px;padding:2px 7px;border-radius:20px;margin-left:6px;font-weight:500;vertical-align:middle}
 </style>
 <script>
-/* enh_v19: 신급 교육 신청 결과 — 아카이브 상시 카드 + 홈 상단 배너(2026-08-23~09-20 기간 노출, 배지 '신청중') */
+/* enh_v19: 신급 교육 신청 결과 — 홈 노출 기간에는 홈, 그 밖에는 아카이브. 다음 회차는 아래 회차 값과 enh_v22의 CUR만 바꾸면 됨 */
 (function(){
  var SHEET="https://docs.google.com/spreadsheets/d/1-902OXQ-41rEAdBzMOvKWxm1hRGA_j5yZx8e3pyp-l8/edit?gid=278425150#gid=278425150";
- var START="2026-08-23", END="2026-09-20";
- function todayISO(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
- function inWindow(){ if(window.__sgyForceSingeup===true) return true; if(window.__sgyForceSingeup===false) return false; var t=todayISO(); return t>=START && t<=END; }
+ /* 2027 상반기 (한국 시각): 홈 1/2 09:00 ~ 1/30, 신청 1/3 ~ 1/16 */
+ var START=Date.parse("2027-01-02T09:00:00+09:00"), END=Date.parse("2027-01-31T00:00:00+09:00");
+ var OPEN=Date.parse("2027-01-03T00:00:00+09:00"), CLOSE=Date.parse("2027-01-17T00:00:00+09:00");
+ var DESC="2027 상반기 · 신청 1/3~1/16";
+ function inWindow(){ if(window.__sgyForceSingeup===true) return true; if(window.__sgyForceSingeup===false) return false; var n=Date.now(); return n>=START && n<END; }
+ function setBadge(card){   /* 화면을 켜 둔 채 날짜가 바뀌어도 배지가 따라 바뀜 */
+   var b=card.querySelector(".sguBd"); if(!b) return;
+   var n=Date.now(), st=n<OPEN?["1/3 오픈","#fdeee4","#c2410c"]:n<CLOSE?["신청중","#e6f7ee","#15803d"]:["신청 종료","#f1f3f5","#6b7280"];
+   if(b.textContent===st[0]) return;
+   b.textContent=st[0]; b.style.background=st[1]; b.style.color=st[2]; b.style.borderColor=st[1];
+ }
 
  function ensureArchive(){
    var list=document.getElementById("archiveList"); if(!list) return;
    if(inWindow()){ var ex=document.getElementById("sgySingeupAr"); if(ex) ex.remove(); return; }
-   if(document.getElementById("sgySingeupAr")) return;
+   var cur=document.getElementById("sgySingeupAr"); if(cur){ setBadge(cur); return; }
    var a=document.createElement("a"); a.id="sgySingeupAr"; a.className="arItem"; a.href=SHEET; a.target="_blank"; a.rel="noopener";
-   a.innerHTML='<div class="ci"><i class="ti ti-clipboard-check"></i></div><div class="ct"><div class="t1">신급 교육 신청 결과<span class="rTag" style="color:#6b7280;background:#f1f3f5;border-color:#e2e5e9">신청 종료</span></div><div class="t2">신청 명단·결과 확인</div></div>';
+   a.innerHTML='<div class="ci"><i class="ti ti-clipboard-check"></i></div><div class="ct"><div class="t1">신급 교육 신청 결과<span class="rTag sguBd"></span></div><div class="t2">'+DESC+'</div></div>';
+   setBadge(a);
    list.insertBefore(a, list.firstChild);
  }
 
@@ -2194,11 +2203,13 @@ body.offAuthed #s-offering #offWho{display:flex;gap:8px;justify-content:flex-end
    var panel=camp?camp.parentNode:document.querySelector("#s-home .panel");
    var existing=document.getElementById("sgySingeupHome");
    if(!inWindow()){ if(existing) existing.remove(); return; }
-   if(existing || !panel) return;
+   if(existing){ setBadge(existing); return; }
+   if(!panel) return;
    var a=document.createElement("a"); a.id="sgySingeupHome"; a.className="campBtn"; a.href=SHEET; a.target="_blank"; a.rel="noopener";
    a.innerHTML='<div class="ci"><i class="ti ti-clipboard-check"></i></div>'+
-     '<div class="ct"><div class="t1">신급 교육 신청 결과 <span class="sgyBadge">신청 종료</span></div>'+
-     '<div class="t2">신청 결과 바로 확인 · 8/23~9/20</div></div><i class="ti ti-chevron-right"></i>';
+     '<div class="ct"><div class="t1">신급 교육 신청 결과 <span class="sgyBadge sguBd"></span></div>'+
+     '<div class="t2">'+DESC+'</div></div><i class="ti ti-chevron-right"></i>';
+   setBadge(a);
    if(camp && camp.nextSibling) panel.insertBefore(a, camp.nextSibling); else panel.appendChild(a);
  }
 
@@ -2323,6 +2334,9 @@ body.offAuthed #s-offering #offWho{display:flex;gap:8px;justify-content:flex-end
 #singeupModal .hd .t1{font-size:16px;font-weight:500;color:#c2410c;display:flex;align-items:center;gap:7px}
 #singeupModal .hd .t2{font-size:12px;color:#b5896b;margin-top:2px}
 #singeupModal .x{background:none;border:0;color:#c2410c;font-size:22px;line-height:1;cursor:pointer;font-family:inherit;padding:0 2px}
+#singeupTerm{display:flex;gap:6px;padding:12px 16px 0;flex-wrap:wrap}
+#singeupTerm button{border:1px solid #f0e3d2;background:#fff;color:#8a7a63;border-radius:20px;padding:7px 13px;font-size:12.5px;font-family:inherit;cursor:pointer}
+#singeupTerm button.on{background:#c2410c;border-color:#c2410c;color:#fff;font-weight:600}
 #singeupSum{display:flex;gap:8px;padding:12px 16px}
 #singeupSum .b{flex:1;background:#faf4ec;border-radius:10px;padding:9px;text-align:center}
 #singeupSum .b .n{font-size:11px;color:#9a8873}
@@ -2350,6 +2364,7 @@ body.offAuthed #s-offering #offWho{display:flex;gap:8px;justify-content:flex-end
    var m=document.createElement("div"); m.id="singeupModal";
    m.innerHTML='<div class="card">'+
      '<div class="hd"><div><div class="t1"><i class="ti ti-clipboard-check"></i> 신급 교육 신청 결과</div><div class="t2">신청 명단 · 앱에서 바로 확인</div></div><button class="x" id="singeupX" type="button" aria-label="닫기">&times;</button></div>'+
+     '<div id="singeupTerm"></div>'+
      '<div id="singeupSum"></div>'+
      '<div id="singeupList"></div>'+
      '<div id="singeupFoot"><span class="st" id="singeupSt"></span><button id="singeupRe" type="button"><i class="ti ti-refresh"></i> 새로고침</button></div>'+
@@ -2359,9 +2374,20 @@ body.offAuthed #s-offering #offWho{display:flex;gap:8px;justify-content:flex-end
    m.querySelector("#singeupX").addEventListener("click",closeModal);
    m.querySelector("#singeupRe").addEventListener("click",function(){ load(true); });
  }
- function openModal(){ buildModal(); document.getElementById("singeupModal").classList.add("on"); load(false); }
+ function openModal(){ buildModal(); term=CUR; document.getElementById("singeupModal").classList.add("on"); if(all) show(); load(false); }
  function closeModal(){ var m=document.getElementById("singeupModal"); if(m) m.classList.remove("on"); }
 
+ /* 회차: 신청일시로 구분(1~6월 상반기, 7~12월 하반기). 날짜를 못 읽은 줄은 빠지지 않게 이번 회차에 둠 */
+ var CUR="2027 상반기", term=CUR, all=null;
+ function termOf(s){ var m=String(s||"").match(/(20\d{2})\D+(\d{1,2})/); return m?m[1]+" "+(+m[2]<=6?"상반기":"하반기"):CUR; }
+ function show(){
+   var box=document.getElementById("singeupTerm"); if(!box||!all) return;
+   var ks=[CUR]; all.forEach(function(r){ if(ks.indexOf(r.term)<0) ks.push(r.term); });
+   ks.sort(function(a,b){ return a<b?1:-1; });
+   box.innerHTML="";
+   ks.forEach(function(k){ var b=document.createElement("button"); b.type="button"; b.textContent=k; if(k===term) b.className="on"; b.setAttribute("aria-pressed",k===term?"true":"false"); b.addEventListener("click",function(){ term=k; show(); }); box.appendChild(b); });
+   render(all.filter(function(r){ return r.term===term; }));
+ }
  function render(recs){
    var sum=document.getElementById("singeupSum"), list=document.getElementById("singeupList");
    if(!sum||!list) return;
@@ -2382,7 +2408,8 @@ body.offAuthed #s-offering #offWho{display:flex;gap:8px;justify-content:flex-end
    fetch(CSVBASE+"&cb="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
      var rows=parseCSV(t), recs=[];
      for(var i=1;i<rows.length;i++){ if(!(rows[i][1]||"").trim()) continue; recs.push({when:(rows[i][0]||"").trim(), name:(rows[i][1]||"").trim(), course:(rows[i][2]||"").trim()}); }
-     render(recs);
+     recs.forEach(function(r){ r.term=termOf(r.when); });
+     all=recs; show();
      if(st){ var d=new Date(); st.textContent="업데이트 "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2); }
    }).catch(function(){ if(st) st.textContent="불러오기 실패 · 새로고침"; var list=document.getElementById("singeupList"); if(list&&!list.children.length) list.innerHTML='<div class="empty">불러오지 못했습니다. 새로고침을 눌러 주세요.</div>'; });
  }
@@ -3134,6 +3161,8 @@ nav{grid-template-columns:repeat(4,1fr)!important}
 /* enh_v37: 교사앱 릴리스노트 — 주황 배너 탭(V37) */
 (function(){
  var CARDS=[
+  {h:"2027 상반기 신급 교육 신청 결과", bd:"신규",cls:"bdN", v:"V53", d:"2026/12/29",
+   secs:[["[신규]","- 1월 2일 오전 9시부터 홈에서 2027 상반기 신급 교육 신청 결과를 볼 수 있어요 (신청 1/3~1/16)<br>- 결과 창에서 회차를 골라 지난 신청 명단도 볼 수 있어요"]]},
   {h:"2027년 1~3월 연간계획", bd:"신규",cls:"bdN", v:"V52", d:"2026/12/22",
    secs:[["[신규]","- 연간계획에서 2027년 1월부터 3월까지의 일정을 볼 수 있어요"]]},
   {h:"학사일정 검색", bd:"신규",cls:"bdN", v:"V51", d:"2026/12/21",
