@@ -362,6 +362,7 @@
   .attReason.ro{background:#f6f2ea;border-style:dashed;color:var(--tx2);cursor:default}
   .roBar{display:flex;align-items:center;gap:6px;margin:0 0 10px;padding:8px 12px;border-radius:10px;background:#f1efe8;border:1px solid #ddd8cc;color:#6b655a;font-size:12.5px;font-weight:700}
   .roBar .ti{font-size:15px}
+  #s-attend.pre27 .attSum,#s-attend.pre27 #attStrip,#s-attend.pre27 .absBox,#s-attend.pre27 .apill,#s-attend.pre27 .sgyAddBtn{display:none!important}
   .attDateSolo{margin:2px 0 12px}
   .attDateNav{position:relative;display:flex;align-items:stretch;gap:8px;margin:2px 0 12px}
   .adBtn{flex:none;width:44px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--primary);font-size:19px;cursor:pointer;font-family:inherit}
@@ -449,7 +450,7 @@
       onerror="this.style.display='none';document.getElementById('logoFb').style.display='flex'">
     <div class="logoFb" id="logoFb"><i class="ti ti-school"></i></div>
     <div><h1>송탄영광교회 중고등부 교사</h1><p>교사 전용 앱 · TEACHERS</p></div>
-    <span class="badge">V53</span>
+    <span class="badge">V54</span>
   </header>
 
   <main id="main">
@@ -823,6 +824,8 @@ function go(s, keepScroll, skipHash){
 // ── 앱 내 출석체크: 명단은 시트에서 읽고, 저장은 Apps Script로 기록 ──
 /* 2027 전환(진급·담임 이동) 시각 = 한국 시각 2026-12-29 0시. 명단 탭은 같은 날 0:30 서버가 진급시키고 그 직전 명단을 '2026명단(보관)'에 복사 */
 window.__SGY_Y27=Date.UTC(2026,11,28,15);
+/* 12/30~1/2: 2027년 첫 주일(1/3) 출석부를 보기 전용으로 먼저 연다. 한국 시각 1/3 0시에 저절로 풀림 */
+window.__SGY_PRE={ y:2027, m:0, d:3, iso:'2027-01-03', end:Date.UTC(2027,0,2,15), on:function(){ return Date.now()<this.end; } };
 (function(){
   const ATTEND_API = "https://script.google.com/macros/s/AKfycbynttLT1S2F3OjVW345W3NUijszhXpnUmeTfZObxb6W3I4wxUmqrj5HgPK5gFqAiri5/exec"; // Apps Script 웹앱(교회 계정)
   const ATT_CSV = "https://docs.google.com/spreadsheets/d/1-moFQc8npkYh3ARL4SIpIB-Yft60d9srv7YBrmWpXXo/gviz/tq?tqx=out:csv&gid=1874453017";
@@ -915,7 +918,12 @@ window.__SGY_Y27=Date.UTC(2026,11,28,15);
     return rows;
   }
   // 날짜 기본값: 토요일까지는 지난 주일, 주일 당일엔 그날짜(= 이번 주 일요일)
-  curDate = toSun(new Date()); renderDate();
+  const PRE=window.__SGY_PRE, isPre=()=> PRE.on() && curISO()===PRE.iso;   // 1/3 출석부 미리 보기(잠금) 중인가
+  curDate = PRE.on() ? new Date(PRE.y,PRE.m,PRE.d) : toSun(new Date()); renderDate();
+  /* 켜 둔 채로 1/3 0시가 되면 잠금을 풀고 다시 불러온다 */
+  let wasPre=PRE.on();
+  function preTick(){ if(wasPre && !PRE.on()){ wasPre=false; if(curISO()===PRE.iso) loadForDate(); } }
+  setInterval(preTick,15000); document.addEventListener('visibilitychange',preTick);
 
   let saved={}; // 반별 저장 여부
   const SUB26={ '중1':'최영세', '중2남':'최시혁' }, SUB27={ '중1':'강민희', '중2':'최영세', '중3남':'이다온' }; // 반별 부담임(2026 / 2027)
@@ -958,12 +966,13 @@ window.__SGY_Y27=Date.UTC(2026,11,28,15);
   function render(){
     const order=classOrder(), groups={};
     students.forEach((s,i)=>{ (groups[s.cls]=groups[s.cls]||[]).push(i); });
-    let h=(readonly?'<div class="roBar"><i class="ti ti-lock"></i>지난 기록 · 읽기 전용</div>':'')+'<div id="attStrip">'+stripHTML()+'</div>';
+    const pre=isPre(); document.getElementById('s-attend').classList.toggle('pre27',pre);
+    let h=(pre?'<div class="roBar"><i class="ti ti-lock"></i><span>2027년 출석부 미리 보기 · 재적 '+students.filter(isReg).length+'명<br>출석 체크는 1월 3일부터 할 수 있어요</span></div>':readonly?'<div class="roBar"><i class="ti ti-lock"></i>지난 기록 · 읽기 전용</div>':'')+'<div id="attStrip">'+stripHTML()+'</div>';
     order.forEach(cls=>{
       const idxs=groups[cls], teacher=tbd(cls)?'미정':students[idxs[0]].teacher, gc=gcol(students[idxs[0]]);
       const presN=idxs.filter(i=>students[i].present).length;
       const total=idxs.length, pct=total?Math.round(presN/total*100):0, sub=tbd(cls)?'':(SUBTEACH[cls]||'');
-      h+='<div class="attGrp"><span class="agL" style="color:'+gc[3]+'">'+esc(cls)+(teacher?' · 담임 '+esc(teacher):'')+(sub?' · 부담임 '+esc(sub):'')+' <span>('+presN+'/'+total+') '+pct+'%</span></span>'+
+      h+='<div class="attGrp"><span class="agL" style="color:'+gc[3]+'">'+esc(cls)+(teacher?' · 담임 '+esc(teacher):'')+(sub?' · 부담임 '+esc(sub):'')+' <span>'+(pre?'('+total+'명)':'('+presN+'/'+total+') '+pct+'%')+'</span></span>'+
          (readonly?'':'<button class="attSaveCls" data-cls="'+escA(cls)+'"><i class="ti ti-device-floppy"></i>'+esc(cls)+' 저장</button>')+'</div>';
       h+='<div class="attGrid">';
       idxs.forEach(i=>{ const s=students[i], c=gcol(s);
@@ -1025,7 +1034,7 @@ window.__SGY_Y27=Date.UTC(2026,11,28,15);
     fetch(ATTEND_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'addFriend',name:name,note:String(note||'')})}).then(function(r){return r.json();}).then(done).catch(function(){ if(cb)cb(false,'연결 오류'); });
   };
   function saveClass(cls){
-    if(!loaded) return;
+    if(!loaded || readonly) return;
     const date=curISO(); if(!date){ alert('날짜를 선택해 주세요.'); return; }
     const recs=students.filter(s=>s.cls===cls).map(s=>({name:s.name, cls:s.cls, present:s.present, reason:s.present?'':(s.reason||'').trim()}));
     const mark=()=>{ saved[cls]=true; renderStrip(); };
@@ -1112,7 +1121,7 @@ window.__SGY_Y27=Date.UTC(2026,11,28,15);
   // 선택한 주일 로드: 주차별 탭(YYMMDD) 스냅샷이 있으면 그대로, 없으면 명단+출석기록 복원
   function loadForDate(){
     const tab=yymmdd(curDate), token=++loadSeq;
-    readonly = curDate < toSun(new Date());          // 이번 주 이전 = 읽기 전용
+    readonly = isPre() || curDate < toSun(new Date());          // 이번 주 이전 = 읽기 전용
     loaded=false; saved={};
     listEl.innerHTML='<div class="attLoad"><i class="ti ti-loader-2"></i> 불러오는 중…</div>';
     ensureBase().then(()=>txt(WEEK_CSV(tab))).then(csv=>{
@@ -1607,7 +1616,7 @@ const CONTACT_API = "https://script.google.com/macros/s/AKfycbwvVVB1-rTMOs7ZfICm
 (function(){
  function toSun(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-x.getDay());return x;}
  function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
- var CAP=iso(toSun(new Date()));
+ var CAP=window.__SGY_PRE.on()?window.__SGY_PRE.iso:iso(toSun(new Date()));
  function curISO(){var c=document.getElementById("adCtr");if(!c)return null;var m=c.innerText.match(/(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})/);if(!m)return null;return m[1]+"-"+String(+m[2]).padStart(2,"0")+"-"+String(+m[3]).padStart(2,"0");}
  function atCap(){var c=curISO();return c!==null && c>=CAP;}
  var next=document.getElementById("adNext");
@@ -3161,6 +3170,8 @@ nav{grid-template-columns:repeat(4,1fr)!important}
 /* enh_v37: 교사앱 릴리스노트 — 주황 배너 탭(V37) */
 (function(){
  var CARDS=[
+  {h:"2027년 출석부 미리 보기", bd:"신규",cls:"bdN", v:"V54", d:"2026/12/30",
+   secs:[["[신규]","- 출석체크에서 2027년 첫 주일(1월 3일) 출석부를 미리 볼 수 있어요<br>- 출석 체크와 저장은 1월 3일부터 할 수 있어요<br>- 12월 27일 출석부는 왼쪽 화살표(←)를 누르면 볼 수 있어요"]]},
   {h:"2027 상반기 신급 교육 신청 결과", bd:"신규",cls:"bdN", v:"V53", d:"2026/12/29",
    secs:[["[신규]","- 1월 2일 오전 9시부터 홈에서 2027 상반기 신급 교육 신청 결과를 볼 수 있어요 (신청 1/3~1/16)<br>- 결과 창에서 회차를 골라 지난 신청 명단도 볼 수 있어요"]]},
   {h:"2027년 1~3월 연간계획", bd:"신규",cls:"bdN", v:"V52", d:"2026/12/22",
