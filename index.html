@@ -450,7 +450,7 @@
       onerror="this.style.display='none';document.getElementById('logoFb').style.display='flex'">
     <div class="logoFb" id="logoFb"><i class="ti ti-school"></i></div>
     <div><h1>송탄영광교회 중고등부 교사</h1><p>교사 전용 앱 · TEACHERS</p></div>
-    <span class="badge">V54</span>
+    <span class="badge">V55</span>
   </header>
 
   <main id="main">
@@ -3170,6 +3170,8 @@ nav{grid-template-columns:repeat(4,1fr)!important}
 /* enh_v37: 교사앱 릴리스노트 — 주황 배너 탭(V37) */
 (function(){
  var CARDS=[
+  {h:"학사일정 달력 밀어서 넘기기", bd:"개선",cls:"bdI", v:"V55", d:"2026/12/31",
+   secs:[["[개선]","- 학사일정에서 달력을 왼쪽으로 밀면 다음 달, 오른쪽으로 밀면 이전 달로 넘어갑니다"]]},
   {h:"2027년 출석부 미리 보기", bd:"신규",cls:"bdN", v:"V54", d:"2026/12/30",
    secs:[["[신규]","- 출석체크에서 2027년 첫 주일(1월 3일) 출석부를 미리 볼 수 있어요<br>- 출석 체크와 저장은 1월 3일부터 할 수 있어요<br>- 12월 27일 출석부는 왼쪽 화살표(←)를 누르면 볼 수 있어요"]]},
   {h:"2027 상반기 신급 교육 신청 결과", bd:"신규",cls:"bdN", v:"V53", d:"2026/12/29",
@@ -5870,12 +5872,55 @@ nav{grid-template-columns:repeat(4,1fr)!important}
   function scrollToDay(){
     var box=root.querySelector('.sccDay'); if(box){ var top=box.getBoundingClientRect().top; if(top>window.innerHeight-120) box.scrollIntoView({block:'nearest',behavior:'smooth'}); }
   }
+  function moveMonth(n){
+    st.m+=n; if(st.m<0){st.m=11;st.y--;} if(st.m>11){st.m=0;st.y++;}
+    clampSel(); render();
+  }
+  /* 좌우 스와이프로 달 넘기기: 왼쪽으로 밀면 다음 달, 오른쪽으로 밀면 이전 달.
+     화면 양끝 24px(휴대폰 뒤로 가기)·학교 필터·확대해서 보는 중·두 손가락은 제외 */
+  function bindSwipe(){
+    var sx=0,sy=0,dx=0,axis='none';
+    function wk(){ return root.querySelector('.sccWeeks'); }
+    function put(x,anim){ var w=wk(); if(!w) return; w.style.transition=anim?'transform .2s ease-out,opacity .2s ease-out':'none'; w.style.transform=x?'translateX('+x+'px)':''; w.style.opacity=x?String(Math.max(.35,1-Math.abs(x)/420)):''; }
+    root.addEventListener('touchstart',function(e){
+      if(axis==='x') put(0,true);
+      axis='none'; dx=0;
+      if(e.touches.length!==1||!data||!wk()||e.target.closest('.sccFil')) return;
+      if(window.visualViewport&&window.visualViewport.scale>1.05) return;
+      sx=e.touches[0].clientX; sy=e.touches[0].clientY;
+      if(sx<24||sx>window.innerWidth-24) return;
+      axis=null;
+    },{passive:true});
+    root.addEventListener('touchmove',function(e){
+      if(axis==='none') return;
+      if(e.touches.length!==1){ if(axis==='x') put(0,true); axis='none'; return; }
+      var x=e.touches[0].clientX-sx, y=e.touches[0].clientY-sy;
+      if(axis===null){
+        if(Math.abs(x)<8&&Math.abs(y)<8) return;
+        if(Math.abs(x)<=Math.abs(y)*1.2){ axis='none'; return; }
+        axis='x';
+      }
+      if(e.cancelable) e.preventDefault();
+      dx=x; put(dx,false);
+    },{passive:false});
+    root.addEventListener('touchend',function(){
+      if(axis!=='x'){ axis='none'; return; }
+      axis='none';
+      if(Math.abs(dx)<55){ put(0,true); return; }
+      var n=dx<0?1:-1;
+      moveMonth(n);
+      if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      put(n*110,false); var w=wk(); if(w) void w.offsetWidth; put(0,true);
+    },{passive:true});
+    root.addEventListener('touchcancel',function(){ if(axis==='x') put(0,true); axis='none'; },{passive:true});
+  }
   function bind(){
+    bindSwipe();
     root.addEventListener('click',function(ev){
       var t=ev.target;
       var chip=t.closest('.sccChip'); if(chip){ st.lv=chip.getAttribute('data-lv'); if(st.sch && schools[st.sch] && st.lv!=='all' && schools[st.sch].lv!==st.lv) st.sch=''; render(); return; }
-      if(t.closest('.sccPv')){ st.m--; if(st.m<0){st.m=11;st.y--;} clampSel(); render(); return; }
-      if(t.closest('.sccNx')){ st.m++; if(st.m>11){st.m=0;st.y++;} clampSel(); render(); return; }
+      if(t.closest('.sccPv')){ moveMonth(-1); return; }
+      if(t.closest('.sccNx')){ moveMonth(1); return; }
       var qr=t.closest('.sccQR'); if(qr){ var d=qr.getAttribute('data-go'); st.q=''; var qi=document.getElementById('calQ'); if(qi){ qi.value=''; qi.parentNode.classList.remove('has'); }
         st.y=+d.slice(0,4); st.m=+d.slice(4,6)-1; st.sel=d; render(); setTimeout(function(){ var b=root.querySelector('.sccDay'); if(b) b.scrollIntoView({block:'start',behavior:'smooth'}); },30); return; }
       var w=t.closest('.sccWknd'); if(w){ st.sel=w.getAttribute('data-w'); render(); scrollToDay(); return; }
